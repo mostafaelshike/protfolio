@@ -1,0 +1,193 @@
+.works-section {
+  background-color: #0F1A14;
+  padding: 80px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #ffffff;
+  direction: ltr;
+  text-align: left;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-title h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #10b981;
+}
+
+.section-title p {
+  color: #9ca3af;
+  font-size: 1.1rem;
+  padding: 0 15px;
+}
+
+/* الشبكة المتجاوبة مع الشاشات الصغيرة والمتوسطة والكبيرة */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.project-card {
+  background: #15261d;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(16, 185, 129, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.project-img-wrapper {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+}
+
+.project-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-img-wrapper img {
+  transform: scale(1.08);
+}
+
+.project-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 26, 20, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* على الشاشات التي لا تدعم الـ Hover (مثل الهواتف)، جعل الأزرار مرئية أو أسهل للوصول */
+@media (hover: hover) {
+  .project-card:hover .project-overlay {
+    opacity: 1;
+  }
+}
+
+/* للشاشات التي تعمل باللمس (Touch Devices) */
+@media (hover: none) {
+  .project-overlay {
+    opacity: 1;
+    background: rgba(15, 26, 20, 0.4);
+  }
+}
+
+.project-links {
+  display: flex;
+  gap: 15px;
+}
+
+.btn-link {
+  background: #10b981;
+  color: #0F1A14;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s;
+}
+
+.btn-link:hover {
+  background: #059669;
+  color: #ffffff;
+}
+
+.project-content {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.project-content h3 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.project-content p {
+  color: #9ca3af;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-tags span {
+  background: rgba(16, 185, 129, 0.1);
+  color: #34d399;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* --- Media Queries للتعديلات الدقيقة حسب المقاسات --- */
+
+@media (max-width: 768px) {
+  .works-section {
+    padding: 50px 15px;
+  }
+
+  .section-title h2 {
+    font-size: 2rem;
+  }
+
+  .section-title p {
+    font-size: 1rem;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr; /* عمود واحد على الأجهزة اللوحية الصغيرة والهواتف */
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-content {
+    padding: 15px;
+  }
+
+  .section-title h2 {
+    font-size: 1.75rem;
+  }
+}

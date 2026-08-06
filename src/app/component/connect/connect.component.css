@@ -1,0 +1,139 @@
+.connect-section {
+    background-color: #0f1612;
+    padding: 80px 0;
+}
+
+/* Header Styling */
+.header-content h2 {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.header-content .underline {
+    width: 80px;
+    height: 4px;
+    background-color: #6B8E23;
+    margin: 0 auto 20px auto;
+}
+
+.header-content .description {
+    color: rgb(156 163 175);
+    max-width: 500px;
+    margin: 0 auto;
+    font-size: 1rem;
+}
+
+/* Contact Cards */
+.contact-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(156, 163, 175, 0.2);
+    border-radius: 20px;
+    padding: 30px 20px;
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    height: 100%;
+}
+
+.contact-card:hover {
+    border-color: #6B8E23;
+    transform: translateY(-8px);
+    background: rgba(107, 142, 35, 0.05);
+}
+
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(107, 142, 35, 0.15);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.icon-circle i {
+    color: #6B8E23;
+    font-size: 1.6rem;
+}
+
+.contact-card p {
+    color: rgb(156 163 175);
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.contact-card h6 {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+/* Social Icons */
+.social-icons-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.social-item {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+    transition: all 0.4s ease;
+}
+
+.social-item:hover {
+    background-color: #6B8E23;
+    border-color: #6B8E23;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(107, 142, 35, 0.4);
+}
+
+/* Button Styling */
+.action-btn-container {
+    display: flex;
+    justify-content: center;
+}
+
+.main-btn {
+    border: none;
+    background-color: #6B8E23;
+    color: white;
+    border-radius: 50px; /* جعل الزر دائري الأطراف بشكل كامل */
+    padding: 14px 35px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.main-btn:hover {
+    background-color: #55721c;
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(107, 142, 35, 0.3);
+}
+
+/* Responsive Fixes */
+@media (max-width: 768px) {
+    .connect-section {
+        padding: 50px 20px;
+    }
+    .header-content h2 {
+        font-size: 1.8rem;
+    }
+}

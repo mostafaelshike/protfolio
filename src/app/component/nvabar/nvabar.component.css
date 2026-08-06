@@ -1,0 +1,211 @@
+.navbar {
+  position: fixed;
+  left: 50%;
+  /* بنستخدم translateX(-50%) عشان السنترة، وبنضيف 0 للـ Y عشان نبدأ من مكاننا */
+  transform: translate(-50%, 0); 
+  z-index: 1000;
+  background-color: #111827;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  /* الحالة الابتدائية: بعيد عن السقف شوية وواخد شكل كبسولة */
+  top: 20px;
+  width: 90%; 
+  max-width: 850px;
+  border-radius: 20px;
+  padding: 10px 0;
+  
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); 
+}
+
+/* الحالة عند السكرول */
+.navbar.scrolled-nav {
+  top: 0;
+  /* هنا السر: لازم نلغي الـ translateX لو هنستخدم left: 0 */
+  /* أو الأفضل نثبت الـ left و الـ transform عشان الحركة متتجننش */
+  left: 50%;
+  transform: translate(-50%, 0); 
+  
+  width: 100%;
+  max-width: 100%; 
+  border-radius: 0; 
+  padding: 15px 0;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+.nav-content {
+  width: 100%;
+  max-width: 850px; 
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  /* مش محتاجين transform هنا عشان المحتوى ميتشفتش */
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    width: 95%; /* في الموبايل خليها أوسع شوية قبل السكرول */
+    top: 10px;
+  }
+  .nav-content {
+    padding: 0 15px;
+  }
+}
+.log{
+  font-size: 1.25rem;
+    line-height: 1.75rem;
+    color: #fff;
+}
+.log span{
+  color: #6B8E23;
+}
+.links a {
+  text-decoration: none;
+  margin-left: 20px;
+  color: rgb(156 163 175);
+  font-size: .930rem;
+  line-height: 1.25rem;
+  position: relative;
+}
+.links a:hover{
+  color: #fff;
+}
+
+.links a::before {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: #6B8E23;
+  transform-origin: bottom right;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.links a:hover::before {
+  transform-origin: bottom left;
+  transform: scaleX(1);
+}
+.icon i {
+  margin-left: 15px;
+  color: rgb(156 163 175);
+  transition: all 0.3s ease;
+  display: inline-block;   /* 🔥 مهم جدًا */
+}
+
+.icon i:hover {
+  color: #6B8E23;
+  transform: translateY(-3px);
+}
+
+/* --- إعدادات الظهور والاختفاء --- */
+
+/* في العادي (الديسك توب) أيقونة المنيو مخفية */
+.mobile-menu-btn {
+    display: none !important;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #fff;
+}
+
+/* لما الشاشة تصغر عن 992px (تابلت وموبايل) */
+@media (max-width: 991px) {
+    .desktop-only {
+        display: none !important; /* نخفي اللينكات وأيقونات السوشيال ميديا */
+    }
+    
+    .mobile-menu-btn {
+        display: block !important; /* نظهر أيقونة المنيو */
+    }
+}
+
+/* --- تصميم المنيو الجانبية --- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -300px; /* مكانها بره الشاشة يمين */
+    width: 300px;
+    height: 100vh;
+    background-color: #111827;
+    z-index: 2000;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar.open {
+    right: 0; /* تدخل جوه الشاشة */
+    box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.close-btn {
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.sidebar-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.sidebar-links a {
+    color: #9ca3af;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.sidebar-links a:hover {
+    color: #6B8E23;
+    transform: translateX(10px);
+}
+
+.sidebar-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+    margin: 2rem 0;
+}
+
+.sidebar-social {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.sidebar-social i {
+    font-size: 1.4rem;
+    color: #9ca3af;
+    transition: 0.3s;
+}
+
+.sidebar-social i:hover {
+    color: #6B8E23;
+}
+
+/* الطبقة الشفافة خلف المنيو */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+    z-index: 1500;
+}
+

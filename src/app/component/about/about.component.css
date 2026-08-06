@@ -1,0 +1,163 @@
+:host {
+    --primary-color: rgb(107, 142, 35);
+    --bg-dark: #0f1612;
+    --text-gray: rgb(156, 163, 175);
+    --card-bg: rgba(255, 255, 255, 0.03);
+}
+
+.portfolio-container {
+    background-color: var(--bg-dark);
+    color: white;
+    min-height: 100vh;
+    padding-bottom: 50px;
+    overflow-x: hidden;
+}
+
+/* Titles */
+.headerabout h1 {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    font-weight: 800;
+    text-align: center;
+}
+
+.headerabout h1 span, .highlight {
+    color: var(--primary-color);
+}
+
+.section-title p {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    border-bottom: 3px solid var(--primary-color);
+    width: fit-content;
+    margin: 0 auto;
+    padding-bottom: 5px;
+}
+
+/* Main Intro Card */
+.intro-card {
+    background: var(--card-bg);
+    border: 1px solid var(--primary-color);
+    border-radius: 20px;
+    padding: clamp(20px, 5vw, 40px);
+}
+
+.person-circle {
+    width: 120px;
+    height: 120px;
+    background: rgba(107, 142, 35, 0.1);
+    border: 2px solid var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 50px;
+    color: var(--primary-color);
+}
+
+.intro-text h3 {
+    font-size: clamp(1.5rem, 5vw, 2.2rem);
+    font-weight: 700;
+}
+
+.intro-text p {
+    color: var(--text-gray);
+    line-height: 1.8;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    margin-bottom: 0;
+}
+
+.tech {
+    color: #fff;
+    border-bottom: 1px dashed var(--primary-color);
+}
+
+/* Info & Skill Cards */
+.info-card, .skill-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(156, 163, 175, 0.2);
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    height: 100%;
+    transition: 0.4s ease;
+}
+
+.info-card:hover, .skill-card:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-8px);
+}
+
+.icon-wrap {
+    width: 50px;
+    height: 50px;
+    background: rgba(107, 142, 35, 0.1);
+    color: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 15px;
+    font-size: 24px;
+}
+
+.skill-card i {
+    font-size: 40px;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    display: block;
+}
+
+/* تنسيق الإيميل الطويل لكي يتناسب مع الكارد */
+.email-text a {
+    font-size: 0.85rem;
+    word-break: break-all;
+}
+
+/* Social & Button */
+.social-box {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.icon-social {
+    width: 45px;
+    height: 45px;
+    border: 1px solid white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.icon-social:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-conversation {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-conversation:hover {
+    transform: scale(1.05);
+    filter: brightness(1.2);
+}
+
+/* Mobile Fixes */
+@media (max-width: 1199px) {
+    .intro-text p {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+}
