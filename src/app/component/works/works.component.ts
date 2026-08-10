@@ -25,6 +25,14 @@ export class WorksComponent {
       tags: ['Angular', 'Dashboard', 'Analytics', 'Charts'],
       liveLink: 'https://dashbord-coza.vercel.app/login',
       githubLink: 'https://github.com/mostafaelshike/Dashbord-coza' // رابط الداشبورد الكود
+    },
+     {
+      title: 'Executive Dashboard',
+      description: 'An advanced administrative dashboard for displaying statistics, live analytics, server monitoring,///email:mostafa@1email.com  //password:2372004',
+      image: '../../../assets/Capture.PNG',
+      tags: ['Angular', 'Dashboard', 'Analytics', 'Charts'],
+      liveLink: 'https://brain-teal-nine.vercel.app/index.html',
+      githubLink: 'https://github.com/mostafaelshike/brain' // رابط الداشبورد الكود
     }
   ];
 }
