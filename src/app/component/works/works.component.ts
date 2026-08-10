@@ -27,8 +27,8 @@ export class WorksComponent {
       githubLink: 'https://github.com/mostafaelshike/Dashbord-coza' // رابط الداشبورد الكود
     },
      {
-      title: 'Executive Dashboard',
-      description: 'An advanced administrative dashboard for displaying statistics, live analytics, server monitoring,///email:mostafa@1email.com  //password:2372004',
+      title: 'BrainTech',
+      description: 'Brain Tech is a modern software development company specializing in custom solutions, product design, quality assurance, and technology consultancy.',
       image: '../../../assets/Capture.PNG',
       tags: ['Html', 'Css', 'JS', 'Bootstrab'],
       liveLink: 'https://brain-teal-nine.vercel.app/index.html',
