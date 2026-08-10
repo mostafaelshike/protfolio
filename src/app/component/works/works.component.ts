@@ -30,7 +30,7 @@ export class WorksComponent {
       title: 'Executive Dashboard',
       description: 'An advanced administrative dashboard for displaying statistics, live analytics, server monitoring,///email:mostafa@1email.com  //password:2372004',
       image: '../../../assets/Capture.PNG',
-      tags: ['Angular', 'Dashboard', 'Analytics', 'Charts'],
+      tags: ['Html', 'Css', 'JS', 'Bootstrab'],
       liveLink: 'https://brain-teal-nine.vercel.app/index.html',
       githubLink: 'https://github.com/mostafaelshike/brain' // رابط الداشبورد الكود
     }
