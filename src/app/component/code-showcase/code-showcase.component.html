@@ -1,0 +1,52 @@
+<section class="code-showcase-section" id="craftsmanship">
+  <div class="container">
+
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-badge">
+        <i class="bi bi-code-square"></i>
+        Code Craftsmanship
+      </div>
+      <h2>Engineered for <span>Excellence</span></h2>
+      <p>Clean, maintainable, and type-safe architecture written with modern best practices</p>
+      <div class="accent-line"></div>
+    </div>
+
+    <div class="code-window glass-panel" data-aos="fade-up" data-aos-delay="150">
+      
+      <!-- Top Window Bar -->
+      <div class="window-header">
+        <div class="window-dots">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+        </div>
+        <div class="window-tabs">
+          <button 
+            *ngFor="let item of snippets" 
+            class="tab-btn" 
+            [class.active]="item.id === activeSnippetId"
+            (click)="selectSnippet(item.id)">
+            <i class="bi bi-file-earmark-code"></i>
+            {{ item.title }}
+          </button>
+        </div>
+        <button class="btn-copy" (click)="copyCode()">
+          <i class="bi" [class.bi-check2]="copied" [class.bi-clipboard]="!copied"></i>
+          <span>{{ copied ? 'Copied!' : 'Copy Code' }}</span>
+        </button>
+      </div>
+
+      <!-- Code Body -->
+      <div class="window-body">
+        <div class="snippet-info mb-3">
+          <span class="category-tag"><i class="bi bi-lightning-fill"></i> {{ activeSnippet.category }}</span>
+          <p class="desc">{{ activeSnippet.description }}</p>
+        </div>
+
+        <pre><code>{{ activeSnippet.code }}</code></pre>
+      </div>
+
+    </div>
+
+  </div>
+</section>

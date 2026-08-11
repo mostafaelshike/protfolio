@@ -1,0 +1,10 @@
+/* App-level global layout - minimal, sections handle their own styles */
+* {
+  box-sizing: border-box;
+}
+
+/* Prevent horizontal scroll globally */
+html, body {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}

@@ -1,49 +1,165 @@
-<div class="connect-section">
-  <div class="container text-center mb-5">
-    <div class="header-content">
-      <h2>Get In Touch</h2>
-      <div class="underline"></div>
-      <p class="description">
-        I'm currently available for freelance work or full-time positions. 
-        Let's build something amazing together!
-      </p>
-    </div>
-  </div>
-
+<div class="connect-section" id="connect">
   <div class="container">
-    <div class="row g-4 justify-content-center">
-      <div class="col-12 col-md-4">
-        <div class="contact-card">
-          <div class="icon-circle"><i class="bi bi-envelope-at"></i></div>
-          <p>Email Me</p>
-          <h6>mostafaahmed2372004&#64;gmail.com</h6>
-        </div>
-      </div>
 
-      <div class="col-12 col-md-4">
-        <div class="contact-card">
-          <div class="icon-circle"><i class="bi bi-telephone"></i></div>
-          <p>Call Me</p>
-          <h6>+20 1120892274</h6>
-        </div>
+    <!-- ---- Section Header ---- -->
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-badge">
+        <i class="bi bi-envelope-paper-heart-fill"></i>
+        Let's Connect
       </div>
-
-      <div class="col-12 col-md-4">
-        <div class="contact-card">
-          <div class="icon-circle"><i class="bi bi-geo-alt"></i></div>
-          <p>Location</p>
-          <h6>Cairo, Egypt</h6>
-        </div>
-      </div>
+      <h2>Get In <span>Touch</span></h2>
+      <p>Available for full-time engineering positions, freelance projects, and custom web architecture</p>
+      <div class="accent-line"></div>
     </div>
+
+    <div class="row gy-5 mb-5">
+      
+      <!-- Contact Info Cards Column -->
+      <div class="col-lg-5 col-md-12" data-aos="fade-right" data-aos-delay="100">
+        
+        <div class="contact-info-wrap glass-panel p-4 mb-4">
+          <h3 class="info-title mb-4"><i class="bi bi-headset text-primary me-2"></i> Contact Details</h3>
+
+          <div class="contact-item mb-4" (click)="copyEmail()">
+            <div class="item-icon"><i class="bi bi-envelope-at-fill"></i></div>
+            <div class="item-text">
+              <span class="label">Email Address (Click to copy)</span>
+              <h6>mostafaahmed2372004&#64;gmail.com</h6>
+            </div>
+            <i class="bi bi-copy copy-icon"></i>
+          </div>
+
+          <div class="contact-item mb-4" (click)="copyPhone()">
+            <div class="item-icon"><i class="bi bi-telephone-fill"></i></div>
+            <div class="item-text">
+              <span class="label">Phone &amp; WhatsApp (Click to copy)</span>
+              <h6>+20 1120892274</h6>
+            </div>
+            <i class="bi bi-copy copy-icon"></i>
+          </div>
+
+          <div class="contact-item">
+            <div class="item-icon"><i class="bi bi-geo-alt-fill"></i></div>
+            <div class="item-text">
+              <span class="label">Location</span>
+              <h6>Cairo, Egypt</h6>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Network Matrix -->
+        <div class="social-matrix glass-panel p-4">
+          <h4 class="social-title mb-3">Connect via Social Channels</h4>
+          <div class="social-links-grid">
+            <a href="https://wa.me/qr/OE6TY5F5CZY2C1" target="_blank" class="social-btn-card">
+              <i class="bi bi-whatsapp color-wa"></i>
+              <span>WhatsApp</span>
+            </a>
+            <a href="https://www.linkedin.com/in/mostafa-elshikh-b692983aa" target="_blank" class="social-btn-card">
+              <i class="bi bi-linkedin color-li"></i>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://github.com/mostafaelshike" target="_blank" class="social-btn-card">
+              <i class="bi bi-github color-gh"></i>
+              <span>GitHub</span>
+            </a>
+            <a href="https://www.instagram.com/m0stafa_31" target="_blank" class="social-btn-card">
+              <i class="bi bi-instagram color-ig"></i>
+              <span>Instagram</span>
+            </a>
+            <a href="https://www.facebook.com/share/1Q7T1Pj9EB/" target="_blank" class="social-btn-card">
+              <i class="bi bi-facebook color-fb"></i>
+              <span>Facebook</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Quick Message Form Column -->
+      <div class="col-lg-7 col-md-12" data-aos="fade-left" data-aos-delay="200">
+        <div class="form-card glass-panel p-4 p-md-5">
+          <h3 class="form-title mb-2"><i class="bi bi-send-fill text-primary me-2"></i> Send a Direct Message</h3>
+          <p class="form-subtitle mb-4">Messages sent here deliver directly to Mostafa's email inbox (mostafaahmed2372004&#64;gmail.com)!</p>
+
+          <form #contactForm="ngForm" (ngSubmit)="sendMessage(contactForm)">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="input-wrap">
+                  <label>Your Name *</label>
+                  <input 
+                    type="text" 
+                    name="name" 
+                    [(ngModel)]="formData.name" 
+                    required 
+                    placeholder="Your Name"
+                    class="form-control-custom">
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="input-wrap">
+                  <label>Email Address *</label>
+                  <input 
+                    type="email" 
+                    name="email" 
+                    [(ngModel)]="formData.email" 
+                    required 
+                    placeholder="name@example.com"
+                    class="form-control-custom">
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="input-wrap">
+                  <label>Subject *</label>
+                  <input 
+                    type="text" 
+                    name="subject" 
+                    [(ngModel)]="formData.subject" 
+                    required 
+                    placeholder="Project Inquiry / Job Opportunity"
+                    class="form-control-custom">
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="input-wrap">
+                  <label>Message *</label>
+                  <textarea 
+                    name="message" 
+                    [(ngModel)]="formData.message" 
+                    required 
+                    rows="4" 
+                    placeholder="Tell me about your project or inquiry..."
+                    class="form-control-custom"></textarea>
+                </div>
+              </div>
+
+              <div class="col-12 mt-4">
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="submit" [disabled]="!contactForm.valid || isSubmitting" class="btn-submit-form flex-grow-1">
+                    <span *ngIf="!isSubmitting"><i class="bi bi-envelope-check-fill me-2"></i> Send Email to Mostafa Inbox</span>
+                    <span *ngIf="isSubmitting"><i class="bi bi-hourglass-split me-2"></i> Sending Email...</span>
+                  </button>
+
+                  <button type="button" (click)="sendViaWhatsApp()" class="btn-wa-direct">
+                    <i class="bi bi-whatsapp"></i> Chat on WA
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+
   </div>
 
-  
-
-  <div class="action-btn-container mt-5">
-    <button class="main-btn">
-      <span>Start a Conversation</span>
-      <i class="bi bi-send-fill ms-2"></i>
-    </button>
+  <!-- Toast Notification Overlay -->
+  <div class="dev-toast" *ngIf="showToast" [class.toast-error]="toastType === 'error'">
+    <i class="bi" [class.bi-check-circle-fill]="toastType === 'success'" [class.bi-exclamation-triangle-fill]="toastType === 'error'"></i>
+    <span>{{ toastMessage }}</span>
   </div>
 </div>

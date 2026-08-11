@@ -1,44 +1,84 @@
-<section class="home d-flex align-items-center overflow-hidden">
+<section class="home" id="home">
+  <div class="home-inner w-100">
     <div class="container">
-        <div class="row align-items-center gy-5">
-            
-            <!-- النصوص التعريفية -->
-            <div class="col-lg-7 col-md-12 text-center text-lg-start" 
-                 data-aos="fade-right" 
-                 data-aos-delay="200">
-                <div class="texthome">
-                    <h1 class="display-3 fw-bold mb-3 text-white">
-                        Hi, I'm <span class="ali">Mostafa</span> <span class="Asaad">Elshike</span>
-                    </h1>
-                    <p class="namework fw-medium mb-3" data-aos="fade-up" data-aos-delay="400">
-                        Full Stack Angular & Node.js Developer
-                    </p>
-                    <p class="taref mb-4 mx-auto mx-lg-0" data-aos-delay="600">
-                        I specialize in building scalable web applications, robust RESTful APIs, and modern, high-performance user interfaces.
-                    </p>
-                    
-                    <!-- الأزرار تربط بالـ IDs الخاصة بالـ sections التانية -->
-                    <div class="butonhome d-flex justify-content-center justify-content-lg-start gap-3" 
-                         data-aos="fade-up" 
-                         data-aos-delay="800">
-                        <a href="#works" class="btn btn-work text-decoration-none">View Work</a>
-                        <a href="#connect" class="btn btn-contact text-decoration-none">Contact Me</a>
-                    </div>
-                </div>
-            </div>
+      <div class="row align-items-center gy-5">
 
-            <!-- الصورة -->
-            <div class="col-lg-5 col-md-12 d-flex justify-content-center" 
-                 data-aos="zoom-in-left" 
-                 data-aos-delay="500">
-                <div class="imghome-wrapper">
-                    <div class="imghome">
-                        <img src="../../../assets/6008038023494307482 (1).jpg" alt="Mostafa Elshike - Full Stack Developer" class="img-fluid">
-                    </div>
-                    <div class="shape-blob"></div>
-                </div>
+        <!-- ---- Text Side ---- -->
+        <div class="col-lg-6 col-md-12" data-aos="fade-right" data-aos-delay="100">
+
+          <div class="home-badge mb-3">
+            <span class="badge-pulse"></span>
+            Available for Work &amp; Freelance
+          </div>
+
+          <h1 class="home-name">
+            Hi, I'm <br>
+            <span class="name-first">Mostafa</span>
+            <span class="name-last"> Elshike</span>
+          </h1>
+
+          <div class="title-wrapper mb-3" data-aos="fade-up" data-aos-delay="200">
+            <span class="title-static">I build</span>
+            <span class="title-dynamic">{{ displayedTitle }}</span>
+            <span class="typing-cursor">|</span>
+          </div>
+
+          <p class="home-desc" data-aos="fade-up" data-aos-delay="300">
+            Full Stack MEAN Developer specializing in building high-performance web applications,
+            scalable RESTful APIs, and modern reactive user interfaces with Angular &amp; Node.js.
+          </p>
+
+          <div class="home-buttons" data-aos="fade-up" data-aos-delay="400">
+            <a href="#works" class="btn-primary-home">
+              <i class="bi bi-grid-3x3-gap-fill"></i>
+              View My Work
+            </a>
+            <a href="#connect" class="btn-outline-home">
+              <i class="bi bi-send-fill"></i>
+              Contact Me
+            </a>
+          </div>
+
+          <div class="home-stats" data-aos="fade-up" data-aos-delay="500">
+            <div class="stat-card">
+              <span class="stat-number">2<span>+</span></span>
+              <span class="stat-label">Years Experience</span>
             </div>
+            <div class="stat-card">
+              <span class="stat-number">10<span>+</span></span>
+              <span class="stat-label">Projects Built</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">100<span>%</span></span>
+              <span class="stat-label">Satisfaction</span>
+            </div>
+          </div>
 
         </div>
+
+        <!-- ---- Profile Image Side (Restored & Enhanced) ---- -->
+        <div class="col-lg-6 col-md-12 home-img-col text-center" data-aos="zoom-in" data-aos-delay="250">
+          
+          <div class="img-container">
+            <div class="img-ring"></div>
+            <div class="imghome">
+              <img src="../../../assets/6008038023494307482 (1).jpg" alt="Mostafa Elshike - Full Stack Developer">
+            </div>
+
+            <div class="float-badge badge-top glass-panel">
+              <i class="bi bi-code-slash text-primary"></i>
+              <span>Full Stack Dev</span>
+            </div>
+
+            <div class="float-badge badge-bottom glass-panel">
+              <i class="bi bi-stars text-secondary"></i>
+              <span>MEAN Stack</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
     </div>
+  </div>
 </section>

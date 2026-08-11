@@ -1,193 +1,295 @@
 .works-section {
-  background-color: #0F1A14;
-  padding: 80px 20px;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  color: #ffffff;
-  direction: ltr;
-  text-align: left;
+  padding: var(--section-padding);
+  position: relative;
 }
 
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  width: 100%;
+.project-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-.section-title {
-  text-align: center;
-  margin-bottom: 50px;
+.tab-btn {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-gray);
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
 }
 
-.section-title h2 {
-  font-size: 2.5rem;
+.tab-btn:hover {
+  color: #fff;
+  border-color: var(--primary);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #000;
   font-weight: 700;
-  margin-bottom: 10px;
-  color: #10b981;
-}
-
-.section-title p {
-  color: #9ca3af;
-  font-size: 1.1rem;
-  padding: 0 15px;
-}
-
-/* الشبكة المتجاوبة مع الشاشات الصغيرة والمتوسطة والكبيرة */
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 30px;
+  border-color: var(--primary);
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
 }
 
 .project-card {
-  background: #15261d;
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  border: 1px solid rgba(16, 185, 129, 0.1);
+  height: 100%;
   display: flex;
   flex-direction: column;
 }
 
-.project-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 35px rgba(16, 185, 129, 0.15);
-  border-color: rgba(16, 185, 129, 0.3);
-}
-
-.project-img-wrapper {
+.project-img-container {
   position: relative;
-  width: 100%;
-  height: 220px;
+  height: 200px;
   overflow: hidden;
 }
 
-.project-img-wrapper img {
+.project-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.5s ease;
 }
 
-.project-card:hover .project-img-wrapper img {
+.project-card:hover .project-img {
   transform: scale(1.08);
+}
+
+.project-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(6, 9, 17, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-primary);
+  color: var(--primary-light);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
 }
 
 .project-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(15, 26, 20, 0.85);
+  inset: 0;
+  background: rgba(6, 9, 17, 0.85);
+  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: var(--transition);
 }
 
-/* على الشاشات التي لا تدعم الـ Hover (مثل الهواتف)، جعل الأزرار مرئية أو أسهل للوصول */
-@media (hover: hover) {
-  .project-card:hover .project-overlay {
-    opacity: 1;
-  }
+.project-card:hover .project-overlay {
+  opacity: 1;
 }
 
-/* للشاشات التي تعمل باللمس (Touch Devices) */
-@media (hover: none) {
-  .project-overlay {
-    opacity: 1;
-    background: rgba(15, 26, 20, 0.4);
-  }
-}
-
-.project-links {
+.overlay-buttons {
   display: flex;
-  gap: 15px;
+  gap: 12px;
 }
 
-.btn-link {
-  background: #10b981;
-  color: #0F1A14;
+.btn-overlay {
   padding: 8px 18px;
   border-radius: 8px;
-  font-weight: 600;
-  text-decoration: none;
-  display: flex;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
   align-items: center;
   gap: 6px;
-  transition: background 0.2s;
+  text-decoration: none;
 }
 
-.btn-link:hover {
-  background: #059669;
-  color: #ffffff;
+.btn-details {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border-subtle);
+  color: #fff;
 }
 
-.project-content {
-  padding: 25px;
+.btn-details:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.btn-live {
+  background: var(--primary);
+  color: #000;
+  border: none;
+}
+
+.btn-live:hover {
+  background: var(--primary-light);
+  color: #000;
+}
+
+.project-body {
+  padding: 24px;
+  flex: 1;
   display: flex;
   flex-direction: column;
-  flex-grow: 1;
 }
 
-.project-content h3 {
-  font-size: 1.4rem;
-  margin-bottom: 12px;
-  color: #ffffff;
+.project-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: var(--text-white);
 }
 
-.project-content p {
-  color: #9ca3af;
-  font-size: 0.95rem;
+.project-desc {
+  color: var(--text-gray);
+  font-size: 0.88rem;
   line-height: 1.6;
-  margin-bottom: 20px;
-  flex-grow: 1;
+  margin-bottom: 16px;
+  flex: 1;
 }
 
 .project-tags {
   display: flex;
   flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.tag-pill {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid var(--border-subtle);
+  color: var(--primary-light);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+
+.project-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.link-live { color: var(--primary-light); }
+.link-code { color: var(--text-gray); }
+
+.link-live:hover { color: var(--secondary); }
+.link-code:hover { color: #fff; }
+
+.btn-github-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid var(--border-primary);
+  color: var(--text-white);
+  padding: 14px 32px;
+  border-radius: 30px;
+  font-weight: 700;
+  transition: var(--transition);
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+}
+
+.btn-github-more:hover {
+  background: var(--primary);
+  color: #000;
+  border-color: var(--primary);
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.4);
+}
+
+/* Modal Styling */
+.modal-backdrop-custom {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-card-custom {
+  max-width: 650px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--primary);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(16, 185, 129, 0.3);
+}
+
+.modal-header-custom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.category-pill {
+  color: var(--secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.modal-header-custom h3 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin: 4px 0 0;
+}
+
+.btn-close-custom {
+  background: transparent;
+  border: none;
+  color: var(--text-gray);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.btn-close-custom:hover { color: #fff; }
+
+.modal-img-wrap {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  max-height: 250px;
+}
+
+.modal-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.long-desc { color: var(--text-gray); line-height: 1.7; font-size: 0.95rem; }
+
+.modal-subhead { font-size: 1.05rem; font-weight: 700; }
+
+.features-list { list-style: none; padding: 0; margin: 0; }
+
+.features-list li {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
   gap: 8px;
 }
 
-.project-tags span {
-  background: rgba(16, 185, 129, 0.1);
-  color: #34d399;
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 500;
-}
-
-/* --- Media Queries للتعديلات الدقيقة حسب المقاسات --- */
-
-@media (max-width: 768px) {
-  .works-section {
-    padding: 50px 15px;
-  }
-
-  .section-title h2 {
-    font-size: 2rem;
-  }
-
-  .section-title p {
-    font-size: 1rem;
-  }
-
-  .projects-grid {
-    grid-template-columns: 1fr; /* عمود واحد على الأجهزة اللوحية الصغيرة والهواتف */
-    gap: 20px;
-  }
-}
-
-@media (max-width: 480px) {
-  .project-content {
-    padding: 15px;
-  }
-
-  .section-title h2 {
-    font-size: 1.75rem;
-  }
+.modal-footer-custom {
+  display: flex;
+  gap: 14px;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 20px;
 }
