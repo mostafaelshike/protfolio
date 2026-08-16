@@ -336,6 +336,70 @@
 }
 
 @media (max-width: 576px) {
-  .profile-frame { width: 240px; height: 240px; }
-  .floating-badge { display: none; }
+  .hero {
+    padding-top: 92px;
+    padding-bottom: 42px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.2rem, 11vw, 3.2rem);
+    line-height: 1.08;
+    letter-spacing: -0.8px;
+  }
+
+  .typing-wrapper {
+    font-size: 0.9rem;
+    min-height: 1.6rem;
+  }
+
+  .hero-desc {
+    font-size: 0.96rem;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .hero-actions a {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 10px;
+  }
+
+  .stat-divider {
+    display: none;
+  }
+
+  .profile-frame {
+    width: 220px;
+    height: 220px;
+  }
+
+  .floating-badge {
+    display: none;
+  }
+
+  .terminal-body {
+    padding: 16px 14px;
+    font-size: 0.72rem;
+  }
+
+  .terminal-quick {
+    padding: 10px 14px;
+  }
+
+  .quick-cmd {
+    flex: 1 1 calc(50% - 8px);
+    justify-content: center;
+    text-align: center;
+  }
 }
