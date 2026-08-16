@@ -35,7 +35,7 @@ export class WorksComponent {
       categoryLabel: 'Software & IT Solutions',
       description: 'A modern enterprise platform for IT agency solutions featuring service grids, client inquiries, and high-performance UI.',
       longDescription: 'Brain Tech is an all-in-one corporate technology agency platform built to showcase next-generation software services, digital transformation pipelines, and custom IT infrastructure. Includes interactive contact tools and responsive layouts.',
-      image: 'assets/Capture.PNG',
+      image: '../../../assets/Capture88.PNG',
       tags: ['HTML5/CSS3', 'Bootstrap 5', 'JavaScript ES6+', 'UI/UX', 'Vercel'],
       features: [
         'Interactive IT service showcases & tech stack grids',
@@ -54,7 +54,7 @@ export class WorksComponent {
       categoryLabel: 'Angular E-Commerce',
       description: 'Comprehensive online shopping web app with cart state management, category filters, fast checkout flow, and reactive RxJS streams.',
       longDescription: 'Shoppro is an end-to-end e-commerce solution engineered with Angular 19 and RxJS. It provides dynamic product cataloging, reactive cart persistence, instant search filtering, and responsive item view models.',
-      image: '../../../assets/6008038023494307482 (1).jpg',
+      image: '../../../assets/Capture777.PNG',
       tags: ['Angular 19', 'TypeScript', 'RxJS', 'E-Commerce', 'Bootstrap 5'],
       features: [
         'Reactive shopping cart state managed via RxJS BehaviorSubjects',
