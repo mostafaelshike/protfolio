@@ -54,7 +54,7 @@ export class WorksComponent {
       categoryLabel: 'Angular E-Commerce',
       description: 'Comprehensive online shopping web app with cart state management, category filters, fast checkout flow, and reactive RxJS streams.',
       longDescription: 'Shoppro is an end-to-end e-commerce solution engineered with Angular 19 and RxJS. It provides dynamic product cataloging, reactive cart persistence, instant search filtering, and responsive item view models.',
-      image: 'assets/Capture22.PNG',
+      image: '../../../assets/6008038023494307482 (1).jpg',
       tags: ['Angular 19', 'TypeScript', 'RxJS', 'E-Commerce', 'Bootstrap 5'],
       features: [
         'Reactive shopping cart state managed via RxJS BehaviorSubjects',

@@ -10,13 +10,25 @@ import { CommonModule } from '@angular/common';
 })
 export class NvabarComponent {
   isScrolled = false;
-isMenuOpen = false; // متغير لحالة المنيو
+  isMenuOpen = false;
+
   @HostListener('window:scroll', [])
   onWindowScroll() {
-    // لو نزلنا أكتر من 20 بكسل، الناف بار هيفرش
     this.isScrolled = window.scrollY > 20;
   }
+
+  @HostListener('window:resize', [])
+  onWindowResize() {
+    if (window.innerWidth > 991) {
+      this.isMenuOpen = false;
+    }
+  }
+
   toggleMenu() {
     this.isMenuOpen = !this.isMenuOpen;
+  }
+
+  closeMenu() {
+    this.isMenuOpen = false;
   }
 }

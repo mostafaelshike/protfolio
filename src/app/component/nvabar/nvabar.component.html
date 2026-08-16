@@ -1,9 +1,10 @@
 <nav class="navbar" [class.scrolled-nav]="isScrolled">
   <div class="nav-content">
-    <div>
-      <h2 class="log">MOSTAFA<span>.DEV</span></h2>
+    <div class="logo-container">
+      <h2 class="logo">MOSTAFA<span>.DEV</span></h2>
     </div>
 
+    <!-- Desktop Navigation Links -->
     <div class="links desktop-only">
       <a href="#home">Home</a>
       <a href="#about">About</a>
@@ -12,45 +13,51 @@
       <a href="#connect">Contact</a>
     </div>
 
+    <!-- Actions & Mobile Menu Button -->
     <div class="icon">
       <div class="social-icons desktop-only">
-        <a href="https://github.com/mostafaelshike" target="_blank" title="GitHub">
+        <a href="https://github.com/mostafaelshike" target="_blank" rel="noopener noreferrer" title="GitHub">
           <i class="bi bi-github"></i>
         </a>
-        <a href="https://www.linkedin.com/in/mostafa-elshikh-b692983aa" target="_blank" title="LinkedIn">
+        <a href="https://www.linkedin.com/in/mostafa-elshikh-b692983aa" target="_blank" rel="noopener noreferrer" title="LinkedIn">
           <i class="bi bi-linkedin"></i>
         </a>
-        <a href="https://wa.me/qr/OE6TY5F5CZY2C1" target="_blank" title="WhatsApp">
+        <a href="https://wa.me/qr/OE6TY5F5CZY2C1" target="_blank" rel="noopener noreferrer" title="WhatsApp">
           <i class="bi bi-whatsapp"></i>
         </a>
       </div>
 
-      <i class="bi bi-list mobile-menu-btn" (click)="toggleMenu()"></i>
+      <button class="mobile-menu-btn" (click)="toggleMenu()" aria-label="Toggle navigation menu">
+        <i class="bi bi-list"></i>
+      </button>
     </div>
   </div>
 </nav>
 
-<div class="sidebar" [class.open]="isMenuOpen">
+<!-- Mobile Sidebar -->
+<div class="sidebar" [class.open]="isMenuOpen" aria-hidden="true">
   <div class="sidebar-header">
-    <h2 class="log">MOSTAFA<span>.DEV</span></h2>
-    <i class="bi bi-x-lg close-btn" (click)="toggleMenu()"></i>
+    <h2 class="logo">MOSTAFA<span>.DEV</span></h2>
+    <button class="close-btn" (click)="toggleMenu()" aria-label="Close navigation menu">
+      <i class="bi bi-x-lg"></i>
+    </button>
   </div>
 
   <div class="sidebar-content">
     <div class="sidebar-links">
-      <a href="#home" (click)="toggleMenu()"><i class="bi bi-house-door"></i> Home</a>
-      <a href="#about" (click)="toggleMenu()"><i class="bi bi-person"></i> About</a>
-      <a href="#skills" (click)="toggleMenu()"><i class="bi bi-cpu"></i> Skills</a>
-      <a href="#works" (click)="toggleMenu()"><i class="bi bi-grid-3x3-gap"></i> Projects</a>
-      <a href="#connect" (click)="toggleMenu()"><i class="bi bi-send"></i> Contact</a>
+      <a href="#home" (click)="closeMenu()"><i class="bi bi-house-door"></i> Home</a>
+      <a href="#about" (click)="closeMenu()"><i class="bi bi-person"></i> About</a>
+      <a href="#skills" (click)="closeMenu()"><i class="bi bi-cpu"></i> Skills</a>
+      <a href="#works" (click)="closeMenu()"><i class="bi bi-grid-3x3-gap"></i> Projects</a>
+      <a href="#connect" (click)="closeMenu()"><i class="bi bi-send"></i> Contact</a>
     </div>
 
     <div class="sidebar-divider"></div>
 
     <div class="sidebar-social">
-      <a href="https://github.com/mostafaelshike" target="_blank"><i class="bi bi-github"></i></a>
-      <a href="https://www.linkedin.com/in/mostafa-elshikh-b692983aa" target="_blank"><i class="bi bi-linkedin"></i></a>
-      <a href="https://wa.me/qr/OE6TY5F5CZY2C1" target="_blank"><i class="bi bi-whatsapp"></i></a>
+      <a href="https://github.com/mostafaelshike" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i></a>
+      <a href="https://www.linkedin.com/in/mostafa-elshikh-b692983aa" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i></a>
+      <a href="https://wa.me/qr/OE6TY5F5CZY2C1" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i></a>
     </div>
   </div>
 </div>
