@@ -1,133 +1,92 @@
-<section class="works-section" id="works">
+<section class="works-section">
   <div class="container">
-
-    <!-- ---- Section Header ---- -->
-    <div class="section-header" data-aos="fade-up">
-      <div class="section-badge">
-        <i class="bi bi-grid-3x3-gap-fill"></i>
-        Portfolio Showcase
-      </div>
-      <h2>Featured <span>Projects</span></h2>
-      <p>A curated showcase of production web applications, software platforms, and administrative dashboards</p>
+    <div class="text-center" data-aos="fade-up">
+      <div class="section-badge"><i class="bi bi-briefcase"></i> Portfolio</div>
+      <h2 class="section-title-main">Featured <span>Works</span></h2>
+      <p class="section-subtitle">A selection of software projects built with cutting-edge technologies</p>
       <div class="accent-line"></div>
     </div>
 
-    <!-- ---- Project Category Tabs ---- -->
-    <div class="project-tabs mb-5" data-aos="fade-up" data-aos-delay="100">
-      <button class="tab-btn" [class.active]="selectedCategory === 'all'" (click)="setCategory('all')">
-        All Projects ({{ projects.length }})
-      </button>
-      <button class="tab-btn" [class.active]="selectedCategory === 'agency'" (click)="setCategory('agency')">
-        Software Agency
-      </button>
-      <button class="tab-btn" [class.active]="selectedCategory === 'ecommerce'" (click)="setCategory('ecommerce')">
-        E-Commerce
-      </button>
-      <button class="tab-btn" [class.active]="selectedCategory === 'dashboard'" (click)="setCategory('dashboard')">
-        Dashboards
-      </button>
+    <div class="filter-pills" data-aos="fade-up" data-aos-delay="100">
+      <button class="filter-pill" [class.active]="selectedCategory === 'all'" (click)="setCategory('all')">All</button>
+      <button class="filter-pill" [class.active]="selectedCategory === 'agency'" (click)="setCategory('agency')">Agency</button>
+      <button class="filter-pill" [class.active]="selectedCategory === 'ecommerce'" (click)="setCategory('ecommerce')">E-Commerce</button>
+      <button class="filter-pill" [class.active]="selectedCategory === 'dashboard'" (click)="setCategory('dashboard')">Dashboard</button>
     </div>
 
-    <!-- ---- Projects Grid ---- -->
-    <div class="row g-4">
-      <div 
-        *ngFor="let project of filteredProjects; let i = index" 
-        class="col-12 col-md-6 col-lg-4"
-        data-aos="fade-up"
-        [attr.data-aos-delay]="(i * 120).toString()">
+    <div class="projects-grid">
+      <div class="project-card glass-panel"
+           *ngFor="let project of filteredProjects; let i = index"
+           [class.featured-card]="project.featured"
+           data-aos="fade-up"
+           [attr.data-aos-delay]="i * 120">
 
-        <div class="project-card glass-panel">
-          
-          <div class="project-img-container">
-            <img [src]="project.image" [alt]="project.title" loading="lazy" class="project-img">
-            
-            <div class="project-badge">{{ project.categoryLabel }}</div>
-
-            <div class="project-overlay">
-              <div class="overlay-buttons">
-                <button class="btn-overlay btn-details" (click)="openModal(project)" title="View Project Specs">
-                  <i class="bi bi-eye-fill"></i> Details
-                </button>
-                <a [href]="project.liveLink" target="_blank" class="btn-overlay btn-live" title="Launch Live App">
-                  <i class="bi bi-box-arrow-up-right"></i> Live
-                </a>
-              </div>
-            </div>
+        <div class="project-img-wrapper">
+          <img [src]="project.image" [alt]="project.title" loading="lazy">
+          <div class="project-overlay">
+            <button class="overlay-btn" (click)="openModal(project)">
+              <i class="bi bi-eye"></i> Details
+            </button>
+            <a [href]="project.liveLink" target="_blank" class="overlay-btn primary">
+              <i class="bi bi-box-arrow-up-right"></i> Live
+            </a>
           </div>
-
-          <div class="project-body">
-            <h3 class="project-title">{{ project.title }}</h3>
-            <p class="project-desc">{{ project.description }}</p>
-
-            <div class="project-tags">
-              <span *ngFor="let tag of project.tags" class="tag-pill">{{ tag }}</span>
-            </div>
-
-            <div class="project-footer">
-              <a [href]="project.liveLink" target="_blank" class="link-live">
-                <i class="bi bi-globe"></i> Live Preview
-              </a>
-              <a [href]="project.githubLink" target="_blank" class="link-code">
-                <i class="bi bi-github"></i> Code
-              </a>
-            </div>
-          </div>
-
+          <span class="project-badge">{{ project.categoryLabel }}</span>
         </div>
 
+        <div class="project-content">
+          <h3>{{ project.title }}</h3>
+          <p>{{ project.description }}</p>
+          <div class="project-tags">
+            <span *ngFor="let tag of project.tags">{{ tag }}</span>
+          </div>
+          <div class="project-actions">
+            <a [href]="project.liveLink" target="_blank" class="action-link">
+              <i class="bi bi-globe"></i> Preview
+            </a>
+            <a [href]="project.githubLink" target="_blank" class="action-link">
+              <i class="bi bi-github"></i> Source
+            </a>
+          </div>
+        </div>
       </div>
     </div>
-
-    <!-- ---- GitHub CTA ---- -->
-    <div class="see-more-wrap text-center mt-5" data-aos="fade-up" data-aos-delay="300">
-      <a href="https://github.com/mostafaelshike" target="_blank" class="btn-github-more">
-        <i class="bi bi-github"></i>
-        <span>Explore All Repositories on GitHub</span>
-        <i class="bi bi-arrow-right"></i>
-      </a>
-    </div>
-
   </div>
 
-  <!-- ---- Interactive Project Detail Modal ---- -->
-  <div class="modal-backdrop-custom" *ngIf="activeModalProject" (click)="closeModal()">
-    <div class="modal-card-custom glass-panel" (click)="$event.stopPropagation()">
-      <div class="modal-header-custom">
-        <div>
-          <span class="category-pill">{{ activeModalProject.categoryLabel }}</span>
-          <h3>{{ activeModalProject.title }}</h3>
-        </div>
-        <button class="btn-close-custom" (click)="closeModal()"><i class="bi bi-x-lg"></i></button>
+  <!-- Project Modal -->
+  <div class="modal-backdrop" *ngIf="activeModalProject" (click)="closeModal()">
+    <div class="modal-panel glass-panel" (click)="$event.stopPropagation()" data-aos="zoom-in">
+      <button class="modal-close" (click)="closeModal()"><i class="bi bi-x-lg"></i></button>
+
+      <div class="modal-img">
+        <img [src]="activeModalProject.image" [alt]="activeModalProject.title">
       </div>
 
-      <div class="modal-body-custom">
-        <div class="modal-img-wrap mb-4">
-          <img [src]="activeModalProject.image" [alt]="activeModalProject.title">
-        </div>
+      <div class="modal-body">
+        <span class="modal-badge">{{ activeModalProject.categoryLabel }}</span>
+        <h2>{{ activeModalProject.title }}</h2>
+        <p class="modal-desc">{{ activeModalProject.longDescription }}</p>
 
-        <p class="long-desc mb-4">{{ activeModalProject.longDescription }}</p>
-
-        <h4 class="modal-subhead mb-3"><i class="bi bi-check2-circle text-primary"></i> Key Architecture Features</h4>
-        <ul class="features-list mb-4">
+        <h4>Key Features</h4>
+        <ul class="feature-list">
           <li *ngFor="let feat of activeModalProject.features">
-            <i class="bi bi-arrow-right-short text-primary"></i> {{ feat }}
+            <i class="bi bi-check-circle-fill"></i> {{ feat }}
           </li>
         </ul>
 
-        <div class="modal-tags mb-4">
-          <span *ngFor="let tag of activeModalProject.tags" class="tag-pill">{{ tag }}</span>
+        <div class="project-tags mb-4">
+          <span *ngFor="let tag of activeModalProject.tags">{{ tag }}</span>
         </div>
-      </div>
 
-      <div class="modal-footer-custom">
-        <a [href]="activeModalProject.liveLink" target="_blank" class="btn-primary-home text-center text-dark">
-          <i class="bi bi-box-arrow-up-right me-1"></i> Visit Live App
-        </a>
-        <a [href]="activeModalProject.githubLink" target="_blank" class="btn-outline-home">
-          <i class="bi bi-github me-1"></i> Source Code
-        </a>
+        <div class="modal-actions">
+          <a [href]="activeModalProject.liveLink" target="_blank" class="btn-primary-glow">
+            <i class="bi bi-box-arrow-up-right"></i> Live Preview
+          </a>
+          <a [href]="activeModalProject.githubLink" target="_blank" class="btn-outline-glow">
+            <i class="bi bi-github"></i> View Code
+          </a>
+        </div>
       </div>
     </div>
   </div>
-
 </section>

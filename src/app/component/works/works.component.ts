@@ -33,9 +33,9 @@ export class WorksComponent {
       title: 'Brain Tech | Next-Gen IT & Software Solutions',
       category: 'agency',
       categoryLabel: 'Software & IT Solutions',
-      description: 'A modern enterprise platform for IT agency solutions featuring modern service grids, dynamic client inquiries, and high-performance UI.',
+      description: 'A modern enterprise platform for IT agency solutions featuring service grids, client inquiries, and high-performance UI.',
       longDescription: 'Brain Tech is an all-in-one corporate technology agency platform built to showcase next-generation software services, digital transformation pipelines, and custom IT infrastructure. Includes interactive contact tools and responsive layouts.',
-      image: '../../../assets/Capture.PNG',
+      image: 'assets/Capture.PNG',
       tags: ['HTML5/CSS3', 'Bootstrap 5', 'JavaScript ES6+', 'UI/UX', 'Vercel'],
       features: [
         'Interactive IT service showcases & tech stack grids',
@@ -52,9 +52,9 @@ export class WorksComponent {
       title: 'Shoppro | Enterprise E-Commerce Platform',
       category: 'ecommerce',
       categoryLabel: 'Angular E-Commerce',
-      description: 'Comprehensive online shopping web app with full cart state management, category filters, fast checkout flow, and reactive RxJS streams.',
+      description: 'Comprehensive online shopping web app with cart state management, category filters, fast checkout flow, and reactive RxJS streams.',
       longDescription: 'Shoppro is an end-to-end e-commerce solution engineered with Angular 19 and RxJS. It provides dynamic product cataloging, reactive cart persistence, instant search filtering, and responsive item view models.',
-      image: '../../../assets/Capture22.PNG',
+      image: 'assets/Capture22.PNG',
       tags: ['Angular 19', 'TypeScript', 'RxJS', 'E-Commerce', 'Bootstrap 5'],
       features: [
         'Reactive shopping cart state managed via RxJS BehaviorSubjects',
@@ -73,7 +73,7 @@ export class WorksComponent {
       categoryLabel: 'Admin & Analytics',
       description: 'Advanced executive dashboard featuring live data visualization, user role authorization, server metric monitoring, and data tables.',
       longDescription: 'A full-featured administrative control suite designed for business intelligence, monitoring user management logs, server stats, transaction summaries, and system permissions with protected authentication routes.',
-      image: '../../../assets/Capture11.PNG',
+      image: 'assets/Capture11.PNG',
       tags: ['Angular', 'Dashboard', 'Analytics', 'Charts', 'JWT Auth'],
       features: [
         'Live statistical charts & revenue analytics overview',
@@ -100,9 +100,11 @@ export class WorksComponent {
 
   openModal(project: Project) {
     this.activeModalProject = project;
+    document.body.style.overflow = 'hidden';
   }
 
   closeModal() {
     this.activeModalProject = null;
+    document.body.style.overflow = '';
   }
 }

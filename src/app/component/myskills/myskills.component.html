@@ -1,74 +1,42 @@
-<div class="skills-section" id="skills">
+<section class="skills-section">
   <div class="container">
-
-    <!-- ---- Section Header ---- -->
-    <div class="section-header" data-aos="fade-up">
-      <div class="section-badge">
-        <i class="bi bi-lightning-charge-fill"></i>
-        Technical Matrix
-      </div>
-      <h2>Skillset &amp; <span>Proficiency</span></h2>
-      <p>A comprehensive inventory of full-stack engineering tools and frameworks I leverage daily</p>
+    <div class="text-center" data-aos="fade-up">
+      <div class="section-badge"><i class="bi bi-cpu"></i> Skills</div>
+      <h2 class="section-title-main">Technical <span>Arsenal</span></h2>
+      <p class="section-subtitle">
+        As a <strong>MEAN Stack Developer</strong>, I build full-stack applications using MongoDB, Express.js, Angular, and Node.js.
+      </p>
       <div class="accent-line"></div>
     </div>
 
-    <!-- ---- Filter Category Tabs ---- -->
-    <div class="category-tabs mb-5" data-aos="fade-up" data-aos-delay="100">
-      <button class="filter-btn" [class.active]="selectedCategory === 'all'" (click)="setCategory('all')">
-        <i class="bi bi-grid-fill me-1"></i> All Tech
-      </button>
-      <button class="filter-btn" [class.active]="selectedCategory === 'frontend'" (click)="setCategory('frontend')">
-        <i class="bi bi-window-stack me-1"></i> Front-End
-      </button>
-      <button class="filter-btn" [class.active]="selectedCategory === 'backend'" (click)="setCategory('backend')">
-        <i class="bi bi-server me-1"></i> Back-End
-      </button>
-      <button class="filter-btn" [class.active]="selectedCategory === 'database'" (click)="setCategory('database')">
-        <i class="bi bi-database me-1"></i> Database
-      </button>
-      <button class="filter-btn" [class.active]="selectedCategory === 'tools'" (click)="setCategory('tools')">
-        <i class="bi bi-tools me-1"></i> DevOps &amp; Tools
-      </button>
+    <div class="filter-pills" data-aos="fade-up" data-aos-delay="100">
+      <button class="filter-pill" [class.active]="selectedCategory === 'all'" (click)="setCategory('all')">All</button>
+      <button class="filter-pill" [class.active]="selectedCategory === 'frontend'" (click)="setCategory('frontend')">Front-End</button>
+      <button class="filter-pill" [class.active]="selectedCategory === 'backend'" (click)="setCategory('backend')">Back-End</button>
+      <button class="filter-pill" [class.active]="selectedCategory === 'database'" (click)="setCategory('database')">Database</button>
+      <button class="filter-pill" [class.active]="selectedCategory === 'tools'" (click)="setCategory('tools')">Tools</button>
     </div>
 
-    <!-- ---- Skill Cards Grid ---- -->
-    <div class="row g-4 mb-5">
-      <div 
-        *ngFor="let item of filteredSkills; let i = index" 
-        class="col-12 col-md-6 col-lg-4" 
-        data-aos="fade-up" 
-        [attr.data-aos-delay]="(i * 60).toString()">
-        
-        <div class="skill-item-card glass-panel">
-          <div class="skill-card-top">
-            <div class="skill-icon-box">
-              <i [class]="'bi ' + item.icon"></i>
-            </div>
-            <div class="skill-title-wrap">
-              <h4>{{ item.name }}</h4>
-              <span class="skill-percent">{{ item.level }}%</span>
+    <div class="row g-4">
+      <div class="col-12 col-md-6 col-lg-4"
+           *ngFor="let item of filteredSkills; let i = index"
+           data-aos="fade-up"
+           [attr.data-aos-delay]="(i % 3) * 100">
+        <div class="skill-card glass-panel">
+          <div class="skill-header">
+            <div class="icon-box"><i class="bi" [ngClass]="item.icon"></i></div>
+            <div class="skill-meta">
+              <h3>{{ item.name }}</h3>
+              <span class="level-badge">{{ item.level }}%</span>
             </div>
           </div>
-
-          <!-- Progress Bar -->
           <div class="progress-track">
             <div class="progress-fill" [style.width.%]="item.level"></div>
           </div>
-
           <p class="skill-desc">{{ item.description }}</p>
+          <span class="category-tag">{{ item.category | titlecase }}</span>
         </div>
-
       </div>
     </div>
-
-    <!-- ---- Stack Summary Card ---- -->
-    <div class="stack-summary glass-panel text-center p-4" data-aos="fade-up" data-aos-delay="250">
-      <h4 class="summary-title"><i class="bi bi-stack me-2 text-primary"></i> The MEAN Stack Advantage</h4>
-      <p class="summary-text max-w-700">
-        By mastering MongoDB, Express.js, Angular, and Node.js in tandem, I create unified JavaScript/TypeScript codebases 
-        that transition seamlessly from client view-models to server endpoints and database queries.
-      </p>
-    </div>
-
   </div>
-</div>
+</section>

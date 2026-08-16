@@ -1,83 +1,113 @@
-<section class="home" id="home">
-  <div class="home-inner w-100">
-    <div class="container">
-      <div class="row align-items-center gy-5">
+<section class="hero">
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
 
-        <!-- ---- Text Side ---- -->
-        <div class="col-lg-6 col-md-12" data-aos="fade-right" data-aos-delay="100">
+  <div class="container hero-container">
+    <div class="row align-items-center g-5">
 
-          <div class="home-badge mb-3">
-            <span class="badge-pulse"></span>
-            Available for Work &amp; Freelance
-          </div>
-
-          <h1 class="home-name">
-            Hi, I'm <br>
-            <span class="name-first">Mostafa</span>
-            <span class="name-last"> Elshike</span>
-          </h1>
-
-          <div class="title-wrapper mb-3" data-aos="fade-up" data-aos-delay="200">
-            <span class="title-static">I build</span>
-            <span class="title-dynamic">{{ displayedTitle }}</span>
-            <span class="typing-cursor">|</span>
-          </div>
-
-          <p class="home-desc" data-aos="fade-up" data-aos-delay="300">
-            Full Stack MEAN Developer specializing in building high-performance web applications,
-            scalable RESTful APIs, and modern reactive user interfaces with Angular &amp; Node.js.
-          </p>
-
-          <div class="home-buttons" data-aos="fade-up" data-aos-delay="400">
-            <a href="#works" class="btn-primary-home">
-              <i class="bi bi-grid-3x3-gap-fill"></i>
-              View My Work
-            </a>
-            <a href="#connect" class="btn-outline-home">
-              <i class="bi bi-send-fill"></i>
-              Contact Me
-            </a>
-          </div>
-
-          <div class="home-stats" data-aos="fade-up" data-aos-delay="500">
-            <div class="stat-card">
-              <span class="stat-number">2<span>+</span></span>
-              <span class="stat-label">Years Experience</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-number">10<span>+</span></span>
-              <span class="stat-label">Projects Built</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-number">100<span>%</span></span>
-              <span class="stat-label">Satisfaction</span>
-            </div>
-          </div>
-
+      <!-- Text Content -->
+      <div class="col-lg-7" data-aos="fade-right" data-aos-delay="100">
+        <div class="hero-badge">
+          <span class="status-dot"></span>
+          Available for hire
         </div>
 
-        <!-- ---- Profile Image Side (Restored & Enhanced) ---- -->
-        <div class="col-lg-6 col-md-12 home-img-col text-center" data-aos="zoom-in" data-aos-delay="250">
-          
-          <div class="img-container">
-            <div class="img-ring"></div>
-            <div class="imghome">
-              <img src="../../../assets/6008038023494307482 (1).jpg" alt="Mostafa Elshike - Full Stack Developer">
-            </div>
+        <h1 class="hero-title">
+          Hi, I'm <span class="name-highlight">Mostafa</span>
+          <span class="name-accent">Elshike</span>
+        </h1>
 
-            <div class="float-badge badge-top glass-panel">
-              <i class="bi bi-code-slash text-primary"></i>
-              <span>Full Stack Dev</span>
-            </div>
-
-            <div class="float-badge badge-bottom glass-panel">
-              <i class="bi bi-stars text-secondary"></i>
-              <span>MEAN Stack</span>
-            </div>
-          </div>
-
+        <div class="typing-wrapper">
+          <span class="typing-prefix">&gt;</span>
+          <span class="typing-text">{{ displayedTitle }}</span>
+          <span class="typing-cursor">|</span>
         </div>
 
+        <p class="hero-desc">
+          I craft scalable web applications, robust RESTful APIs, and pixel-perfect
+          interfaces that turn complex ideas into seamless digital experiences.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#works" class="btn-primary-glow">
+            <i class="bi bi-grid-3x3-gap"></i> View Projects
+          </a>
+          <a href="#connect" class="btn-outline-glow">
+            <i class="bi bi-send"></i> Contact Me
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-num">3+</span>
+            <span class="stat-label">Live Projects</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num">12+</span>
+            <span class="stat-label">Technologies</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num">MEAN</span>
+            <span class="stat-label">Stack Expert</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Image -->
+      <div class="col-lg-5 d-flex justify-content-center" data-aos="zoom-in" data-aos-delay="300">
+        <div class="profile-frame">
+          <div class="ring ring-1"></div>
+          <div class="ring ring-2"></div>
+          <div class="profile-img-wrap">
+            <img src="assets/6008038023494307482 (1).jpg" alt="Mostafa Elshike - Full Stack Developer">
+          </div>
+          <div class="floating-badge badge-top">
+            <i class="bi bi-code-slash"></i> Angular 19
+          </div>
+          <div class="floating-badge badge-bottom">
+            <i class="bi bi-server"></i> Node.js
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Terminal -->
+    <div class="terminal-wrap" data-aos="fade-up" data-aos-delay="500">
+      <div class="terminal glass-panel">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="terminal-title">mostafa&#64;dev ~ terminal</span>
+        </div>
+        <div class="terminal-body">
+          <div class="terminal-log" *ngFor="let log of terminalLogs">
+            <span [class]="'log-' + log.type">{{ log.type === 'command' ? '$ ' : log.type === 'response' ? '→ ' : '' }}{{ log.text }}</span>
+          </div>
+          <div class="terminal-input-row">
+            <span class="prompt">$</span>
+            <input
+              type="text"
+              [(ngModel)]="terminalInput"
+              (keydown.enter)="runCommand()"
+              placeholder="Type 'help' for commands..."
+              class="terminal-input"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+        <div class="terminal-quick">
+          <button *ngFor="let cmd of ['help', 'skills', 'projects', 'contact', 'hire']"
+                  (click)="runCommand(cmd)" class="quick-cmd">{{ cmd }}</button>
+        </div>
       </div>
     </div>
   </div>
