@@ -91,7 +91,7 @@
   border-radius: var(--radius-full);
   align-self: flex-start;
 }
-
 @media (max-width: 768px) {
   .skills-section { padding: 60px 0; }
 }
+
