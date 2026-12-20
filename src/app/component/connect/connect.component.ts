@@ -1,15 +1,17 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
+import { SvgIconComponent } from '../../shared/svg-icon.component';
 
 @Component({
   selector: 'app-connect',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, SvgIconComponent],
   templateUrl: './connect.component.html',
-  styleUrl: './connect.component.css'
+  styleUrl: './connect.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class ConnectComponent {
+export class ConnectComponent implements OnDestroy {
   formData = {
     name: '',
     email: '',
@@ -21,12 +23,17 @@ export class ConnectComponent {
   showToast = false;
   toastMessage = '';
   toastType: 'success' | 'error' = 'success';
+  private toastTimeout: ReturnType<typeof setTimeout> | null = null;
 
   contactCards = [
-    { icon: 'bi-envelope-at', label: 'Email Me', value: 'mostafaahmed2372004@gmail.com', action: () => this.copyEmail() },
-    { icon: 'bi-telephone', label: 'Call Me', value: '+20 1120892274', action: () => this.copyPhone() },
-    { icon: 'bi-geo-alt', label: 'Location', value: 'Cairo, Egypt', action: () => this.triggerToast('Based in Cairo, Egypt', 'success') }
+    { icon: 'email', label: 'Email Me', value: 'mostafaahmed2372004@gmail.com', action: () => this.copyEmail() },
+    { icon: 'phone', label: 'Call Me', value: '+20 1120892274', action: () => this.copyPhone() },
+    { icon: 'location', label: 'Location', value: 'Cairo, Egypt', action: () => this.triggerToast('Based in Cairo, Egypt', 'success') }
   ];
+
+  ngOnDestroy(): void {
+    if (this.toastTimeout) clearTimeout(this.toastTimeout);
+  }
 
   copyEmail() {
     navigator.clipboard.writeText('mostafaahmed2372004@gmail.com');
@@ -89,9 +96,13 @@ export class ConnectComponent {
   }
 
   triggerToast(msg: string, type: 'success' | 'error' = 'success') {
+    if (this.toastTimeout) clearTimeout(this.toastTimeout);
     this.toastMessage = msg;
     this.toastType = type;
     this.showToast = true;
-    setTimeout(() => { this.showToast = false; }, 5000);
+    this.toastTimeout = setTimeout(() => {
+      this.showToast = false;
+      this.toastTimeout = null;
+    }, 5000);
   }
 }

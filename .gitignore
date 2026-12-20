@@ -10,6 +10,15 @@
 /node_modules
 npm-debug.log
 yarn-error.log
+pnpm-debug.log*
+lerna-debug.log*
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
 
 # IDEs and editors
 .idea/
@@ -36,6 +45,16 @@ yarn-error.log
 /libpeerconnection.log
 testem.log
 /typings
+*.log
+*.pid
+*.seed
+*.pid.lock
+*.tgz
+*.zip
+*.rar
+*.bak
+*.tmp
+*.temp
 
 # System files
 .DS_Store

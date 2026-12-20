@@ -5,7 +5,7 @@
 .about-section,
 .timeline-section,
 .stack-section {
-  padding: 100px 0;
+  padding: 40px 0;
 }
 
 .about-section { padding-top: 80px; }
@@ -216,7 +216,7 @@
   background: rgba(107, 142, 35, 0.06);
 }
 
-.skill-card i {
+.skill-card app-icon {
   font-size: 2.5rem;
   color: var(--primary-light);
   margin-bottom: 16px;

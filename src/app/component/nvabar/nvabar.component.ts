@@ -1,20 +1,37 @@
-import { Component, HostListener } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, NgZone, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { SvgIconComponent } from '../../shared/svg-icon.component';
 
 @Component({
   selector: 'app-nvabar',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, SvgIconComponent],
   templateUrl: './nvabar.component.html',
-  styleUrl: './nvabar.component.css'
+  styleUrl: './nvabar.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class NvabarComponent {
+export class NvabarComponent implements OnInit, OnDestroy {
   isScrolled = false;
   isMenuOpen = false;
+  private readonly scrollListener = (): void => {
+    const scrolled = window.scrollY > 20;
+    if (scrolled === this.isScrolled) return;
+    this.zone.run(() => {
+      this.isScrolled = scrolled;
+    });
+  };
 
-  @HostListener('window:scroll', [])
-  onWindowScroll() {
-    this.isScrolled = window.scrollY > 20;
+  constructor(private readonly zone: NgZone) {}
+
+  ngOnInit(): void {
+    this.zone.runOutsideAngular(() => {
+      window.addEventListener('scroll', this.scrollListener, { passive: true });
+      this.scrollListener();
+    });
+  }
+
+  ngOnDestroy(): void {
+    window.removeEventListener('scroll', this.scrollListener);
   }
 
   @HostListener('window:resize', [])

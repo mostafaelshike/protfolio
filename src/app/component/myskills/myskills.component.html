@@ -1,7 +1,7 @@
 <section class="skills-section">
   <div class="container">
-    <div class="text-center" data-aos="fade-up">
-      <div class="section-badge"><i class="bi bi-cpu"></i> Skills</div>
+    <div class="text-center">
+      <div class="section-badge"><app-icon name="cpu"></app-icon> Skills</div>
       <h2 class="section-title-main">Technical <span>Arsenal</span></h2>
       <p class="section-subtitle">
         As a <strong>MEAN Stack Developer</strong>, I build full-stack applications using MongoDB, Express.js, Angular, and Node.js.
@@ -9,7 +9,7 @@
       <div class="accent-line"></div>
     </div>
 
-    <div class="filter-pills" data-aos="fade-up" data-aos-delay="100">
+    <div class="filter-pills">
       <button class="filter-pill" [class.active]="selectedCategory === 'all'" (click)="setCategory('all')">All</button>
       <button class="filter-pill" [class.active]="selectedCategory === 'frontend'" (click)="setCategory('frontend')">Front-End</button>
       <button class="filter-pill" [class.active]="selectedCategory === 'backend'" (click)="setCategory('backend')">Back-End</button>
@@ -18,13 +18,10 @@
     </div>
 
     <div class="row g-4">
-      <div class="col-12 col-md-6 col-lg-4"
-           *ngFor="let item of filteredSkills; let i = index"
-           data-aos="fade-up"
-           [attr.data-aos-delay]="(i % 3) * 100">
+      <div class="col-12 col-md-6 col-lg-4" *ngFor="let item of filteredSkills">
         <div class="skill-card glass-panel">
           <div class="skill-header">
-            <div class="icon-box"><i class="bi" [ngClass]="item.icon"></i></div>
+            <div class="icon-box"><app-icon [name]="item.icon"></app-icon></div>
             <div class="skill-meta">
               <h3>{{ item.name }}</h3>
               <span class="level-badge">{{ item.level }}%</span>

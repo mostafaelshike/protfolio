@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { SvgIconComponent } from '../../shared/svg-icon.component';
 
 export interface Project {
   id: string;
@@ -9,80 +10,120 @@ export interface Project {
   description: string;
   longDescription: string;
   image: string;
+  gallery?: { label: string; image: string }[];
   tags: string[];
   features: string[];
   liveLink: string;
   githubLink: string;
+  backendLink?: string;
+  dashboardLink?: string;
+  dashboardGithubLink?: string;
+  dashboardCredentials?: { email: string; password: string };
   featured?: boolean;
 }
 
 @Component({
   selector: 'app-works',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, SvgIconComponent],
   templateUrl: './works.component.html',
-  styleUrl: './works.component.css'
+  styleUrl: './works.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class WorksComponent {
+export class WorksComponent implements OnDestroy {
   selectedCategory: 'all' | 'ecommerce' | 'dashboard' | 'agency' = 'all';
   activeModalProject: Project | null = null;
 
   projects: Project[] = [
     {
-      id: 'brain-tech',
-      title: 'Brain Tech | Next-Gen IT & Software Solutions',
-      category: 'agency',
-      categoryLabel: 'Software & IT Solutions',
-      description: 'A modern enterprise platform for IT agency solutions featuring service grids, client inquiries, and high-performance UI.',
-      longDescription: 'Brain Tech is an all-in-one corporate technology agency platform built to showcase next-generation software services, digital transformation pipelines, and custom IT infrastructure. Includes interactive contact tools and responsive layouts.',
-      image: '../../../assets/Capture88.PNG',
-      tags: ['HTML5/CSS3', 'Bootstrap 5', 'JavaScript ES6+', 'UI/UX', 'Vercel'],
-      features: [
-        'Interactive IT service showcases & tech stack grids',
-        'Responsive glassmorphism design optimized for mobile & desktop',
-        'Direct customer contact integration & lead generation form',
-        'High-speed page loads with lightweight bundle footprint'
-      ],
-      liveLink: 'https://brain-teal-nine.vercel.app/',
-      githubLink: 'https://github.com/mostafaelshike',
-      featured: true
-    },
-    {
-      id: 'shoppro',
-      title: 'Shoppro | Enterprise E-Commerce Platform',
+      id: 'zain-online',
+      title: 'ZAIN ONLINE',
       category: 'ecommerce',
-      categoryLabel: 'Angular E-Commerce',
-      description: 'Comprehensive online shopping web app with cart state management, category filters, fast checkout flow, and reactive RxJS streams.',
-      longDescription: 'Shoppro is an end-to-end e-commerce solution engineered with Angular 19 and RxJS. It provides dynamic product cataloging, reactive cart persistence, instant search filtering, and responsive item view models.',
-      image: '../../../assets/Capture777.PNG',
-      tags: ['Angular 19', 'TypeScript', 'RxJS', 'E-Commerce', 'Bootstrap 5'],
-      features: [
-        'Reactive shopping cart state managed via RxJS BehaviorSubjects',
-        'Instant product filtering, category search & price range sorting',
-        'Optimized lazy-loaded route modules for lightning-fast loads',
-        'Full checkout flow mockup with form validation'
+      categoryLabel: 'Beauty E-Commerce & Dashboard',
+      description: 'A complete Arabic beauty and cosmetics storefront with an integrated administration dashboard.',
+      longDescription: 'ZAIN ONLINE is an Arabic e-commerce experience for beauty, skincare, cosmetics, and personal care products. The platform includes a polished RTL storefront and an administration dashboard for managing sales, products, customers, orders, and store operations.',
+      image: 'assets/project-zobire-storefront.png',
+      gallery: [
+        { label: 'Storefront', image: 'assets/project-zobire-storefront.png' },
+        { label: 'Admin Dashboard', image: 'assets/project-zobire-dashboard.png' }
       ],
-      liveLink: 'https://ecomerce-eta-seven.vercel.app',
-      githubLink: 'https://github.com/mostafaelshike/ecomerce',
+      tags: ['Arabic RTL', 'Beauty', 'E-Commerce', 'Dashboard'],
+      features: [
+        'Responsive Arabic storefront for beauty and cosmetics',
+        'Shopping sections for products, offers, and skincare',
+        'Admin dashboard for statistics, orders, products, and customers',
+        'Dashboard login: 01120892243 / 123456789',
+        'Connected storefront, dashboard, and backend services'
+      ],
+      liveLink: 'https://frontelzobire-one.vercel.app/',
+      githubLink: 'https://github.com/mostafaelshike/frontelzobire',
+      backendLink: 'https://github.com/mostafaelshike/backeelzobire',
+      dashboardLink: 'https://dashbord-coza.vercel.app/',
+      dashboardGithubLink: 'https://github.com/mostafaelshike/Dashbord-coza',
+      dashboardCredentials: {
+        email: '01120892243',
+        password: '123456789'
+      },
       featured: true
     },
     {
-      id: 'dashbord-coza',
-      title: 'Executive Dashboard Coza | Admin Analytics',
-      category: 'dashboard',
-      categoryLabel: 'Admin & Analytics',
-      description: 'Advanced executive dashboard featuring live data visualization, user role authorization, server metric monitoring, and data tables.',
-      longDescription: 'A full-featured administrative control suite designed for business intelligence, monitoring user management logs, server stats, transaction summaries, and system permissions with protected authentication routes.',
-      image: 'assets/Capture11.PNG',
-      tags: ['Angular', 'Dashboard', 'Analytics', 'Charts', 'JWT Auth'],
-      features: [
-        'Live statistical charts & revenue analytics overview',
-        'Protected authentication login (Demo: mostafa@1email.com / 2372004)',
-        'Server status monitoring & user permission management',
-        'Custom data tables with pagination and search'
+      id: 'coza-store',
+      title: 'COZA STORE',
+      category: 'ecommerce',
+      categoryLabel: 'E-Commerce & Admin Dashboard',
+      description: 'A complete fashion storefront and admin dashboard for products, orders, users, reports, and payments.',
+      longDescription: 'COZA STORE is a full-stack e-commerce platform built for a modern clothing brand. It combines a polished customer storefront with a protected administration console for managing the live catalog, recorded orders, payments, users, reports, and store settings.',
+      image: 'assets/project-coza-storefront.png',
+      gallery: [
+        { label: 'Storefront', image: 'assets/project-coza-storefront.png' },
+        { label: 'Admin Dashboard', image: 'assets/project-coza-dashboard.png' }
       ],
-      liveLink: 'https://dashbord-coza.vercel.app/login',
-      githubLink: 'https://github.com/mostafaelshike/Dashbord-coza',
+      tags: ['E-Commerce', 'Angular', 'Dashboard', 'Full-Stack'],
+      features: [
+        'Responsive fashion storefront with product shopping experience',
+        'Admin dashboard for products, orders, users, and reports',
+        'Live product catalog and payment analytics',
+        'Dashboard demo login: mostafa@email.com / 12345678',
+        'Connected frontend, dashboard, and backend services'
+      ],
+      liveLink: 'https://coza-store-front.vercel.app/',
+      githubLink: 'https://github.com/mostafaelshike/Coza-Store-front',
+      backendLink: 'https://github.com/mostafaelshike/Backcozestore',
+      dashboardLink: 'http://dashbordcozastore.vercel.app/login',
+      dashboardGithubLink: 'https://github.com/mostafaelshike/BASHBORDCOZASTORE',
+      dashboardCredentials: {
+        email: 'mostafa@email.com',
+        password: '12345678'
+      },
+      featured: true
+    },
+    {
+      id: 'carco',
+      title: 'CARCO',
+      category: 'dashboard',
+      categoryLabel: 'Full-Stack Car Marketplace',
+      description: 'Complete car marketplace project combining a modern customer-facing frontend, an admin dashboard, and a secure ASP.NET backend.',
+      longDescription: 'CARCO is a full-stack car marketplace that connects customers with vehicle listings through a polished frontend and gives administrators full control through a dedicated dashboard. The backend repository contains the API and server-side business logic that power the platform.',
+      image: 'assets/project-carco-frontend.png',
+      gallery: [
+        { label: 'Frontend', image: 'assets/project-carco-frontend.png' },
+        { label: 'Dashboard', image: 'assets/project-carco-dashboard.png' }
+      ],
+      tags: ['Frontend', 'Dashboard', 'ASP.NET', 'Full-Stack'],
+      features: [
+        'Responsive car marketplace frontend with search and browsing',
+        'Protected admin dashboard for managing the marketplace',
+        'Dashboard demo login: ali@email.com / 123456789',
+        'Full backend API and server-side logic published on GitHub'
+      ],
+      liveLink: 'https://carcoweb.vercel.app',
+      githubLink: 'https://github.com/mostafaelshike/carcoweb',
+      backendLink: 'https://github.com/mostafaelshike/carcobackend',
+      dashboardLink: 'https://carcodashbord.vercel.app',
+      dashboardCredentials: {
+        email: 'ali@email.com',
+        password: '123456789'
+      },
       featured: true
     }
   ];
@@ -105,6 +146,10 @@ export class WorksComponent {
 
   closeModal() {
     this.activeModalProject = null;
+    document.body.style.overflow = '';
+  }
+
+  ngOnDestroy(): void {
     document.body.style.overflow = '';
   }
 }

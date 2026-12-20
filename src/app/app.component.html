@@ -1,8 +1,6 @@
 <div class="scroll-progress-bar" [style.width.%]="scrollProgress"></div>
 
-<div class="spotlight" [style.left.px]="mouseX" [style.top.px]="mouseY"></div>
-
-<canvas id="particles-canvas"></canvas>
+<canvas #particlesCanvas id="particles-canvas" aria-hidden="true"></canvas>
 
 <app-nvabar></app-nvabar>
 <app-home id="home"></app-home>
@@ -10,17 +8,17 @@
 <app-myskills id="skills"></app-myskills>
 <app-works id="works"></app-works>
 
-<section class="luxury-cta">
+<!-- <section class="luxury-cta">
   <div class="cta-glow"></div>
-  <div class="container text-center" data-aos="zoom-in">
+  <div class="container text-center">
     <p class="cta-eyebrow">Let's Create Something Extraordinary</p>
     <h2 class="cta-title">Your Vision.<br><span>My Craft.</span></h2>
     <p class="cta-desc">From concept to launch — I transform ideas into stunning digital experiences that leave a lasting impression.</p>
     <a href="#connect" class="btn-primary-glow cta-btn">
-      Start Your Project <i class="bi bi-arrow-right"></i>
+      Start Your Project <app-icon name="arrow-right"></app-icon>
     </a>
   </div>
-</section>
+</section> -->
 
 <app-connect id="connect"></app-connect>
 <app-footer></app-footer>

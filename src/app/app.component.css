@@ -24,9 +24,9 @@ app-home,
 app-about,
 app-myskills,
 app-works,
-app-code-showcase,
 app-connect,
 app-footer {
+  display: block;
   position: relative;
   z-index: 1;
 }

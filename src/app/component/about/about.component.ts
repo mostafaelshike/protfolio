@@ -1,19 +1,21 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { SvgIconComponent } from '../../shared/svg-icon.component';
 
 @Component({
   selector: 'app-about',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, SvgIconComponent],
   templateUrl: './about.component.html',
-  styleUrl: './about.component.css'
+  styleUrl: './about.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AboutComponent {
   personalInfo = [
-    { icon: 'bi-person', label: 'Name', value: 'Mostafa Elshike' },
-    { icon: 'bi-envelope', label: 'Email', value: '<a href="mailto:mostafaahmed2372004@gmail.com" class="email-link">mostafaahmed2372004@gmail.com</a>' },
-    { icon: 'bi-geo-alt', label: 'Location', value: 'Cairo, Egypt' },
-    { icon: 'bi-translate', label: 'Languages', value: 'Arabic / English' }
+    { icon: 'person', label: 'Name', value: 'Mostafa Elshike' },
+    { icon: 'email', label: 'Email', value: '<a href="mailto:mostafaahmed2372004@gmail.com" class="email-link">mostafaahmed2372004@gmail.com</a>' },
+    { icon: 'location', label: 'Location', value: 'Cairo, Egypt' },
+    { icon: 'translate', label: 'Languages', value: 'Arabic / English' }
   ];
 
   timeline = [
@@ -23,8 +25,8 @@ export class AboutComponent {
   ];
 
   stackCards = [
-    { icon: 'bi-database-check', title: 'MongoDB', description: 'Designing efficient NoSQL structures, indexing strategies, and aggregation pipelines.', featured: false },
-    { icon: 'bi-shield-check', title: 'Angular', description: 'Developing scalable SPAs with RxJS, Signals, and modular component architecture.', featured: true },
-    { icon: 'bi-server', title: 'Node & Express', description: 'Building secure RESTful APIs, middleware chains, and real-time server logic.', featured: false }
+    { icon: 'database', title: 'MongoDB', description: 'Designing efficient NoSQL structures, indexing strategies, and aggregation pipelines.', featured: false },
+    { icon: 'shield', title: 'Angular', description: 'Developing scalable SPAs with RxJS, Signals, and modular component architecture.', featured: true },
+    { icon: 'server', title: 'Node & Express', description: 'Building secure RESTful APIs, middleware chains, and real-time server logic.', featured: false }
   ];
 }

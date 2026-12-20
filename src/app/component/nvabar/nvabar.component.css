@@ -10,8 +10,8 @@
   transform: translateX(-50%);
   z-index: 9999;
   top: 16px;
-  width: min(92%, 1100px);
-  max-width: 1100px;
+  width: min(92%, 1180px);
+  max-width: 1180px;
   border-radius: 16px;
   padding: 10px 0;
   background: rgba(10, 16, 13, 0.85);
@@ -225,11 +225,11 @@
 /* --- Media Queries المحسنة --- */
 @media (max-width: 991px) {
   .desktop-only {
-    display: none !important;
+    display: none;
   }
 
   .mobile-menu-btn {
-    display: block !important;
+    display: block;
   }
 
   .navbar {
@@ -255,18 +255,17 @@
 
 @media (max-width: 480px) {
   .navbar {
+    width: 92%;
     top: 8px;
-    width: calc(100% - 14px);
-    padding: 8px 0;
   }
 
   .nav-content {
-    padding: 0 12px;
+    padding: 0 10px;
     gap: 8px;
   }
 
   .logo {
-    font-size: 0.82rem;
+    font-size: 1rem;
     letter-spacing: 0.4px;
   }
 
@@ -277,20 +276,5 @@
   .sidebar {
     width: 82vw;
     padding: 1.1rem 1rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .navbar {
-    width: 92%;
-    top: 8px;
-  }
-
-  .nav-content {
-    padding: 0 10px;
-  }
-
-  .logo {
-    font-size: 1rem;
   }
 }

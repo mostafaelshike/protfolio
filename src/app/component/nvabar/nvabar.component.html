@@ -17,49 +17,49 @@
     <div class="icon">
       <div class="social-icons desktop-only">
         <a href="https://github.com/mostafaelshike" target="_blank" rel="noopener noreferrer" title="GitHub">
-          <i class="bi bi-github"></i>
+          <app-icon name="github"></app-icon>
         </a>
         <a href="https://www.linkedin.com/in/mostafa-elshikh-b692983aa" target="_blank" rel="noopener noreferrer" title="LinkedIn">
-          <i class="bi bi-linkedin"></i>
+          <app-icon name="linkedin"></app-icon>
         </a>
         <a href="https://wa.me/qr/OE6TY5F5CZY2C1" target="_blank" rel="noopener noreferrer" title="WhatsApp">
-          <i class="bi bi-whatsapp"></i>
+          <app-icon name="whatsapp"></app-icon>
         </a>
       </div>
 
-      <button class="mobile-menu-btn" (click)="toggleMenu()" aria-label="Toggle navigation menu">
-        <i class="bi bi-list"></i>
+      <button class="mobile-menu-btn" (click)="toggleMenu()" [attr.aria-expanded]="isMenuOpen" aria-label="Toggle navigation menu">
+        <app-icon name="menu"></app-icon>
       </button>
     </div>
   </div>
 </nav>
 
 <!-- Mobile Sidebar -->
-<div class="sidebar" [class.open]="isMenuOpen" aria-hidden="true">
+<div class="sidebar" [class.open]="isMenuOpen" [attr.aria-hidden]="!isMenuOpen">
   <div class="sidebar-header">
     <h2 class="logo">MOSTAFA<span>.DEV</span></h2>
-    <button class="close-btn" (click)="toggleMenu()" aria-label="Close navigation menu">
-      <i class="bi bi-x-lg"></i>
+    <button class="close-btn" (click)="closeMenu()" aria-label="Close navigation menu">
+      <app-icon name="close"></app-icon>
     </button>
   </div>
 
   <div class="sidebar-content">
     <div class="sidebar-links">
-      <a href="#home" (click)="closeMenu()"><i class="bi bi-house-door"></i> Home</a>
-      <a href="#about" (click)="closeMenu()"><i class="bi bi-person"></i> About</a>
-      <a href="#skills" (click)="closeMenu()"><i class="bi bi-cpu"></i> Skills</a>
-      <a href="#works" (click)="closeMenu()"><i class="bi bi-grid-3x3-gap"></i> Projects</a>
-      <a href="#connect" (click)="closeMenu()"><i class="bi bi-send"></i> Contact</a>
+      <a href="#home" (click)="closeMenu()"><app-icon name="home"></app-icon> Home</a>
+      <a href="#about" (click)="closeMenu()"><app-icon name="person"></app-icon> About</a>
+      <a href="#skills" (click)="closeMenu()"><app-icon name="cpu"></app-icon> Skills</a>
+      <a href="#works" (click)="closeMenu()"><app-icon name="grid"></app-icon> Projects</a>
+      <a href="#connect" (click)="closeMenu()"><app-icon name="send"></app-icon> Contact</a>
     </div>
 
     <div class="sidebar-divider"></div>
 
     <div class="sidebar-social">
-      <a href="https://github.com/mostafaelshike" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i></a>
-      <a href="https://www.linkedin.com/in/mostafa-elshikh-b692983aa" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i></a>
-      <a href="https://wa.me/qr/OE6TY5F5CZY2C1" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i></a>
+      <a href="https://github.com/mostafaelshike" target="_blank" rel="noopener noreferrer"><app-icon name="github"></app-icon></a>
+      <a href="https://www.linkedin.com/in/mostafa-elshikh-b692983aa" target="_blank" rel="noopener noreferrer"><app-icon name="linkedin"></app-icon></a>
+      <a href="https://wa.me/qr/OE6TY5F5CZY2C1" target="_blank" rel="noopener noreferrer"><app-icon name="whatsapp"></app-icon></a>
     </div>
   </div>
 </div>
 
-<div class="overlay" *ngIf="isMenuOpen" (click)="toggleMenu()"></div>
+<div class="overlay" *ngIf="isMenuOpen" (click)="closeMenu()"></div>

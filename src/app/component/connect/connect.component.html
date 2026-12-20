@@ -1,7 +1,7 @@
 <section class="connect-section">
   <div class="container">
-    <div class="text-center" data-aos="fade-up">
-      <div class="section-badge"><i class="bi bi-chat-dots"></i> Contact</div>
+    <div class="text-center">
+      <div class="section-badge"><app-icon name="chat"></app-icon> Contact</div>
       <h2 class="section-title-main">Let's Build <span>Something Great</span></h2>
       <p class="section-subtitle">
         Available for freelance work or full-time positions. Let's turn your ideas into reality!
@@ -10,33 +10,32 @@
     </div>
 
     <div class="row g-4 mt-4">
-      <div class="col-md-4" *ngFor="let card of contactCards; let i = index"
-           data-aos="fade-up" [attr.data-aos-delay]="i * 100">
+      <div class="col-md-4" *ngFor="let card of contactCards">
         <div class="contact-card glass-panel" (click)="card.action()" role="button" tabindex="0">
-          <div class="icon-circle"><i class="bi" [ngClass]="card.icon"></i></div>
+          <div class="icon-circle"><app-icon [name]="card.icon"></app-icon></div>
           <p>{{ card.label }}</p>
           <h6>{{ card.value }}</h6>
-          <span class="copy-hint"><i class="bi bi-clipboard"></i> Click to copy</span>
+          <span class="copy-hint"><app-icon name="clipboard"></app-icon> Click to copy</span>
         </div>
       </div>
     </div>
 
     <div class="row mt-5 g-5 align-items-start">
-      <div class="col-lg-5" data-aos="fade-right">
+      <div class="col-lg-5">
         <div class="connect-info">
           <h3>Ready to collaborate?</h3>
           <p>Whether you have a project in mind, need a developer for your team, or just want to say hello — I'd love to hear from you.</p>
 
           <div class="social-links">
-            <a href="https://github.com/mostafaelshike" target="_blank" title="GitHub"><i class="bi bi-github"></i></a>
-            <a href="https://www.linkedin.com/in/mostafa-elshikh-b692983aa" target="_blank" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
-            <a href="https://wa.me/qr/OE6TY5F5CZY2C1" target="_blank" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
-            <a href="https://www.instagram.com/m0stafa_31" target="_blank" title="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="https://github.com/mostafaelshike" target="_blank" rel="noopener noreferrer" title="GitHub"><app-icon name="github"></app-icon></a>
+            <a href="https://www.linkedin.com/in/mostafa-elshikh-b692983aa" target="_blank" rel="noopener noreferrer" title="LinkedIn"><app-icon name="linkedin"></app-icon></a>
+            <a href="https://wa.me/qr/OE6TY5F5CZY2C1" target="_blank" rel="noopener noreferrer" title="WhatsApp"><app-icon name="whatsapp"></app-icon></a>
+            <a href="https://www.instagram.com/m0stafa_31" target="_blank" rel="noopener noreferrer" title="Instagram"><app-icon name="instagram"></app-icon></a>
           </div>
         </div>
       </div>
 
-      <div class="col-lg-7" data-aos="fade-left">
+      <div class="col-lg-7">
         <form #contactForm="ngForm" (ngSubmit)="sendMessage(contactForm)" class="contact-form glass-panel">
           <div class="row g-3">
             <div class="col-md-6">
@@ -57,11 +56,11 @@
             </div>
             <div class="col-12 form-actions">
               <button type="submit" class="btn-primary-glow" [disabled]="isSubmitting || !contactForm.valid">
-                <i class="bi bi-send-fill"></i>
+                <app-icon name="send"></app-icon>
                 {{ isSubmitting ? 'Sending...' : 'Send Message' }}
               </button>
               <button type="button" class="btn-outline-glow" (click)="sendViaWhatsApp()">
-                <i class="bi bi-whatsapp"></i> WhatsApp
+                <app-icon name="whatsapp"></app-icon> WhatsApp
               </button>
             </div>
           </div>

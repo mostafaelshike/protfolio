@@ -1,17 +1,17 @@
 <div class="about-page">
   <section class="about-section">
-    <div class="container text-center" data-aos="fade-up">
-      <div class="section-badge"><i class="bi bi-person-badge"></i> About Me</div>
+    <div class="container text-center">
+      <div class="section-badge"><app-icon name="person"></app-icon> About Me</div>
       <h2 class="section-title-main">Crafting Digital <span>Excellence</span></h2>
       <p class="section-subtitle">Passionate developer transforming complex ideas into elegant, high-performance solutions.</p>
       <div class="accent-line"></div>
     </div>
 
-    <div class="container intro-card glass-panel mt-5" data-aos="fade-up" data-aos-delay="150">
+    <div class="container intro-card glass-panel mt-5">
       <div class="row align-items-center g-4">
         <div class="col-12 col-lg-3 d-flex justify-content-center">
           <div class="about-photo-wrap">
-            <img src="assets/6008038023494307482 (1).jpg" alt="Mostafa Elshike">
+            <img src="assets/portrait.webp" alt="Mostafa Elshike" width="160" height="160" loading="lazy" decoding="async">
             <div class="photo-ring"></div>
           </div>
         </div>
@@ -32,11 +32,11 @@
       </div>
     </div>
 
-    <div class="container mt-5" data-aos="fade-up" data-aos-delay="200">
+    <div class="container mt-5">
       <div class="row g-4">
         <div class="col-6 col-lg-3" *ngFor="let info of personalInfo">
           <div class="info-card glass-panel">
-            <div class="icon-wrap"><i class="bi" [ngClass]="info.icon"></i></div>
+            <div class="icon-wrap"><app-icon [name]="info.icon"></app-icon></div>
             <p class="info-label">{{ info.label }}</p>
             <h6 [innerHTML]="info.value"></h6>
           </div>
@@ -45,16 +45,15 @@
     </div>
   </section>
 
-  <section class="timeline-section">
-    <div class="container text-center" data-aos="fade-up">
-      <div class="section-badge"><i class="bi bi-signpost-split"></i> Journey</div>
+  <!-- <section class="timeline-section">
+    <div class="container text-center">
+      <div class="section-badge"><app-icon name="timeline"></app-icon> Journey</div>
       <h2 class="section-title-main">My <span>Timeline</span></h2>
       <div class="accent-line"></div>
     </div>
 
     <div class="container timeline mt-5">
-      <div class="timeline-item" *ngFor="let item of timeline; let i = index"
-           data-aos="fade-up" [attr.data-aos-delay]="i * 100">
+      <div class="timeline-item" *ngFor="let item of timeline">
         <div class="timeline-dot"></div>
         <div class="timeline-content glass-panel">
           <span class="timeline-year">{{ item.year }}</span>
@@ -63,21 +62,20 @@
         </div>
       </div>
     </div>
-  </section>
+  </section> -->
 
   <section class="stack-section">
-    <div class="container text-center" data-aos="fade-up">
-      <div class="section-badge"><i class="bi bi-layers"></i> Expertise</div>
+    <div class="container text-center">
+      <div class="section-badge"><app-icon name="layers"></app-icon> Expertise</div>
       <h2 class="section-title-main">Stack <span>Mastery</span></h2>
       <div class="accent-line"></div>
     </div>
 
     <div class="container mt-5">
       <div class="row g-4">
-        <div class="col-md-4" *ngFor="let stack of stackCards; let i = index"
-             data-aos="fade-up" [attr.data-aos-delay]="i * 120">
+        <div class="col-md-4" *ngFor="let stack of stackCards">
           <div class="skill-card glass-panel" [class.featured]="stack.featured">
-            <i class="bi" [ngClass]="stack.icon"></i>
+            <app-icon [name]="stack.icon"></app-icon>
             <h3>{{ stack.title }}</h3>
             <p>{{ stack.description }}</p>
           </div>

@@ -10,7 +10,7 @@
     <div class="row align-items-center g-5">
 
       <!-- Text Content -->
-      <div class="col-lg-7" data-aos="fade-right" data-aos-delay="100">
+      <div class="col-lg-7">
         <div class="hero-badge">
           <span class="status-dot"></span>
           Available for hire
@@ -18,11 +18,11 @@
 
         <h1 class="hero-title">
           Hi, I'm <span class="name-highlight">Mostafa</span>
-          <span class="name-accent">Elshike</span>
+          <span class="name-accent">Elshike.</span>
         </h1>
 
-        <div class="typing-wrapper">
-          <span class="typing-prefix">&gt;</span>
+        <div class="typing-wrapper" aria-live="polite">
+          <span class="typing-prefix">I build</span>
           <span class="typing-text">{{ displayedTitle }}</span>
           <span class="typing-cursor">|</span>
         </div>
@@ -34,10 +34,10 @@
 
         <div class="hero-actions">
           <a href="#works" class="btn-primary-glow">
-            <i class="bi bi-grid-3x3-gap"></i> View Projects
+            <app-icon name="grid"></app-icon> View Projects
           </a>
           <a href="#connect" class="btn-outline-glow">
-            <i class="bi bi-send"></i> Contact Me
+            <app-icon name="send"></app-icon> Contact Me
           </a>
         </div>
 
@@ -60,25 +60,25 @@
       </div>
 
       <!-- Profile Image -->
-      <div class="col-lg-5 d-flex justify-content-center" data-aos="zoom-in" data-aos-delay="300">
+      <div class="col-lg-5 d-flex justify-content-center">
         <div class="profile-frame">
           <div class="ring ring-1"></div>
           <div class="ring ring-2"></div>
           <div class="profile-img-wrap">
-            <img src="assets/6008038023494307482 (1).jpg" alt="Mostafa Elshike - Full Stack Developer">
+            <img src="assets/portrait.webp" alt="Mostafa Elshike - Full Stack Developer" width="600" height="600" fetchpriority="high" decoding="async">
           </div>
           <div class="floating-badge badge-top">
-            <i class="bi bi-code-slash"></i> Angular 19
+            <app-icon name="code"></app-icon> Angular 19
           </div>
           <div class="floating-badge badge-bottom">
-            <i class="bi bi-server"></i> Node.js
+            <app-icon name="server"></app-icon> Node.js
           </div>
         </div>
       </div>
     </div>
 
     <!-- Interactive Terminal -->
-    <div class="terminal-wrap" data-aos="fade-up" data-aos-delay="500">
+    <!-- <div class="terminal-wrap">
       <div class="terminal glass-panel">
         <div class="terminal-header">
           <div class="terminal-dots">
@@ -109,6 +109,6 @@
                   (click)="runCommand(cmd)" class="quick-cmd">{{ cmd }}</button>
         </div>
       </div>
-    </div>
+    </div> -->
   </div>
 </section>

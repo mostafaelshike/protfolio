@@ -1,6 +1,5 @@
 .connect-section {
   background: var(--bg-base);
-  padding: 100px 0;
   position: relative;
 }
 
@@ -29,7 +28,7 @@
   margin: 0 auto 14px;
 }
 
-.icon-circle i {
+.icon-circle app-icon {
   color: var(--primary-light);
   font-size: 1.4rem;
 }
@@ -151,4 +150,9 @@ textarea.form-input {
 @media (max-width: 768px) {
   .connect-section { padding: 60px 0; }
   .contact-form { padding: 24px 20px; }
+}
+
+@media (max-width: 480px) {
+  .form-actions > button { justify-content: center; flex: 1 1 100%; }
+  .social-links { flex-wrap: wrap; }
 }
