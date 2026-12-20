@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnDestroy } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { SvgIconComponent } from '../../shared/svg-icon.component';
@@ -26,29 +26,32 @@ export class ConnectComponent implements OnDestroy {
   private toastTimeout: ReturnType<typeof setTimeout> | null = null;
 
   contactCards = [
-    { icon: 'email', label: 'Email Me', value: 'mostafaahmed2372004@gmail.com', action: () => this.copyEmail() },
-    { icon: 'phone', label: 'Call Me', value: '+20 1120892274', action: () => this.copyPhone() },
-    { icon: 'location', label: 'Location', value: 'Cairo, Egypt', action: () => this.triggerToast('Based in Cairo, Egypt', 'success') }
+    { icon: 'email', label: 'Email', value: 'mostafaahmed2372004@gmail.com', hint: 'Click to copy', action: () => this.copyEmail() },
+    { icon: 'phone', label: 'Phone / WhatsApp', value: '+20 1120892274', hint: 'Click to copy', action: () => this.copyPhone() },
+    { icon: 'location', label: 'Location', value: 'Cairo, Egypt', hint: 'Available remotely', action: () => this.triggerToast('Based in Cairo, Egypt', 'success') }
   ];
+
+  constructor(private readonly cdr: ChangeDetectorRef) {}
 
   ngOnDestroy(): void {
     if (this.toastTimeout) clearTimeout(this.toastTimeout);
   }
 
-  copyEmail() {
-    navigator.clipboard.writeText('mostafaahmed2372004@gmail.com');
+  copyEmail(): void {
+    navigator.clipboard?.writeText('mostafaahmed2372004@gmail.com');
     this.triggerToast('Email copied to clipboard!', 'success');
   }
 
-  copyPhone() {
-    navigator.clipboard.writeText('+201120892274');
+  copyPhone(): void {
+    navigator.clipboard?.writeText('+201120892274');
     this.triggerToast('Phone number copied!', 'success');
   }
 
-  async sendMessage(form: NgForm) {
+  async sendMessage(form: NgForm): Promise<void> {
     if (!form.valid) return;
 
     this.isSubmitting = true;
+    this.cdr.markForCheck();
 
     try {
       const response = await fetch('https://formsubmit.co/ajax/mostafaahmed2372004@gmail.com', {
@@ -77,16 +80,17 @@ export class ConnectComponent implements OnDestroy {
       this.sendViaMailto();
     } finally {
       this.isSubmitting = false;
+      this.cdr.markForCheck();
     }
   }
 
-  sendViaMailto() {
+  sendViaMailto(): void {
     const mailtoUrl = `mailto:mostafaahmed2372004@gmail.com?subject=${encodeURIComponent(this.formData.subject)}&body=${encodeURIComponent('From: ' + this.formData.name + ' (' + this.formData.email + ')\n\n' + this.formData.message)}`;
     window.location.href = mailtoUrl;
     this.triggerToast('Opening email client...', 'success');
   }
 
-  sendViaWhatsApp() {
+  sendViaWhatsApp(): void {
     if (!this.formData.name || !this.formData.message) {
       this.triggerToast('Please fill in name and message first', 'error');
       return;
@@ -95,14 +99,16 @@ export class ConnectComponent implements OnDestroy {
     window.open(`https://wa.me/201120892274?text=${encodeURIComponent(waText)}`, '_blank');
   }
 
-  triggerToast(msg: string, type: 'success' | 'error' = 'success') {
+  triggerToast(msg: string, type: 'success' | 'error' = 'success'): void {
     if (this.toastTimeout) clearTimeout(this.toastTimeout);
     this.toastMessage = msg;
     this.toastType = type;
     this.showToast = true;
+    this.cdr.markForCheck();
     this.toastTimeout = setTimeout(() => {
       this.showToast = false;
       this.toastTimeout = null;
-    }, 5000);
+      this.cdr.markForCheck();
+    }, 4500);
   }
 }

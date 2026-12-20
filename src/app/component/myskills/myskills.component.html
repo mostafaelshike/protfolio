@@ -1,39 +1,38 @@
-<section class="skills-section">
+<section class="skills-section" aria-label="Technical skills">
   <div class="container">
     <div class="text-center">
       <div class="section-badge"><app-icon name="cpu"></app-icon> Skills</div>
-      <h2 class="section-title-main">Technical <span>Arsenal</span></h2>
+      <h2 class="section-title-main">Technical <span>Stack</span></h2>
       <p class="section-subtitle">
         As a <strong>MEAN Stack Developer</strong>, I build full-stack applications using MongoDB, Express.js, Angular, and Node.js.
       </p>
       <div class="accent-line"></div>
     </div>
 
-    <div class="filter-pills">
-      <button class="filter-pill" [class.active]="selectedCategory === 'all'" (click)="setCategory('all')">All</button>
-      <button class="filter-pill" [class.active]="selectedCategory === 'frontend'" (click)="setCategory('frontend')">Front-End</button>
-      <button class="filter-pill" [class.active]="selectedCategory === 'backend'" (click)="setCategory('backend')">Back-End</button>
-      <button class="filter-pill" [class.active]="selectedCategory === 'database'" (click)="setCategory('database')">Database</button>
-      <button class="filter-pill" [class.active]="selectedCategory === 'tools'" (click)="setCategory('tools')">Tools</button>
+    <div class="filter-pills" role="tablist" aria-label="Filter skills by category">
+      <button *ngFor="let cat of categories"
+              type="button"
+              role="tab"
+              [attr.aria-selected]="selectedCategory === cat.id"
+              class="filter-pill"
+              [class.active]="selectedCategory === cat.id"
+              (click)="setCategory(cat.id)">
+        {{ cat.label }}
+      </button>
     </div>
 
-    <div class="row g-4">
-      <div class="col-12 col-md-6 col-lg-4" *ngFor="let item of filteredSkills">
-        <div class="skill-card glass-panel">
-          <div class="skill-header">
-            <div class="icon-box"><app-icon [name]="item.icon"></app-icon></div>
-            <div class="skill-meta">
-              <h3>{{ item.name }}</h3>
-              <span class="level-badge">{{ item.level }}%</span>
-            </div>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" [style.width.%]="item.level"></div>
-          </div>
-          <p class="skill-desc">{{ item.description }}</p>
-          <span class="category-tag">{{ item.category | titlecase }}</span>
+    <div class="skills-grid">
+      <article class="skill-card glass-panel" *ngFor="let item of filteredSkills" [class.core-skill]="item.core">
+        <div class="skill-top">
+          <div class="icon-box"><app-icon [name]="item.icon"></app-icon></div>
+          <span class="category-pill">{{ item.category | titlecase }}</span>
         </div>
-      </div>
+        <div class="skill-heading">
+          <h3>{{ item.name }}</h3>
+          <span class="core-dot" *ngIf="item.core" title="Core technology"></span>
+        </div>
+        <p class="skill-desc">{{ item.description }}</p>
+      </article>
     </div>
   </div>
 </section>

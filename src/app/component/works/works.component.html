@@ -1,173 +1,170 @@
-<section class="works-section">
+<section class="works-section" aria-label="Featured projects">
   <div class="container">
     <div class="text-center">
       <div class="section-badge"><app-icon name="briefcase"></app-icon> Portfolio</div>
-      <h2 class="section-title-main">Featured <span>Works</span></h2>
-      <p class="section-subtitle">A selection of software projects built with cutting-edge technologies</p>
+      <h2 class="section-title-main">Selected <span>Work</span></h2>
+      <p class="section-subtitle">
+        Full-stack web applications combining responsive storefronts, administration dashboards, and backend APIs.
+      </p>
       <div class="accent-line"></div>
     </div>
 
-    <div class="filter-pills">
-      <button class="filter-pill" [class.active]="selectedCategory === 'all'" (click)="setCategory('all')">All</button>
-      <button class="filter-pill" [class.active]="selectedCategory === 'agency'" (click)="setCategory('agency')">Agency</button>
-      <button class="filter-pill" [class.active]="selectedCategory === 'ecommerce'" (click)="setCategory('ecommerce')">E-Commerce</button>
-      <button class="filter-pill" [class.active]="selectedCategory === 'dashboard'" (click)="setCategory('dashboard')">Dashboard</button>
+    <div class="filter-pills" role="tablist" aria-label="Filter projects by category">
+      <button type="button" role="tab" [attr.aria-selected]="selectedCategory === 'all'" class="filter-pill" [class.active]="selectedCategory === 'all'" (click)="setCategory('all')">All</button>
+      <button type="button" role="tab" [attr.aria-selected]="selectedCategory === 'ecommerce'" class="filter-pill" [class.active]="selectedCategory === 'ecommerce'" (click)="setCategory('ecommerce')">E-Commerce</button>
+      <button type="button" role="tab" [attr.aria-selected]="selectedCategory === 'dashboard'" class="filter-pill" [class.active]="selectedCategory === 'dashboard'" (click)="setCategory('dashboard')">Dashboard</button>
     </div>
 
     <div class="projects-grid">
-      <div class="project-card glass-panel"
-           *ngFor="let project of filteredProjects"
-           [class.featured-card]="project.featured"
-           role="button"
-           tabindex="0"
-           (click)="openModal(project)"
-           (keydown.enter)="openModal(project)"
-           (keydown.space)="openModal(project)">
+      <article class="project-card glass-panel"
+               *ngFor="let project of filteredProjects"
+               role="button"
+               tabindex="0"
+               [attr.aria-label]="'Open case study for ' + project.title"
+               (click)="openModal(project)"
+               (keydown.enter)="openModal(project)"
+               (keydown.space)="$event.preventDefault(); openModal(project)">
 
-        <div class="project-img-wrapper">
+        <div class="project-media">
           <div class="project-gallery-preview" *ngIf="project.gallery?.length; else singlePreview">
             <div class="gallery-preview-item" *ngFor="let item of project.gallery">
-              <img [src]="item.image" [alt]="project.title + ' - ' + item.label" loading="lazy" width="640" height="440" decoding="async">
-              <span>{{ item.label }}</span>
+              <img [src]="item.image" [alt]="project.title + ' - ' + item.label" loading="lazy" width="640" height="400" decoding="async">
+              <span class="preview-label">{{ item.label }}</span>
             </div>
           </div>
           <ng-template #singlePreview>
-            <img [src]="project.image" [alt]="project.title" loading="lazy" width="640" height="440" decoding="async">
+            <img [src]="project.image" [alt]="project.title" loading="lazy" width="640" height="400" decoding="async">
           </ng-template>
-          <span class="project-badge">{{ project.categoryLabel }}</span>
         </div>
 
-        <div class="project-content">
+        <div class="project-body">
+          <span class="project-kicker">{{ project.categoryLabel }}</span>
           <h3>{{ project.title }}</h3>
-          <p>{{ project.description }}</p>
+          <p class="project-desc">{{ project.description }}</p>
+
           <div class="project-tags">
             <span *ngFor="let tag of project.tags">{{ tag }}</span>
           </div>
-          <div class="project-actions">
-            <a [href]="project.liveLink" target="_blank" rel="noopener noreferrer" class="action-link">
-              <app-icon name="globe"></app-icon> Preview
+
+          <div class="project-footer">
+            <a [href]="project.liveLink" target="_blank" rel="noopener noreferrer" class="action-link primary" (click)="$event.stopPropagation()">
+              <app-icon name="globe"></app-icon> Live Demo
             </a>
-            <a [href]="project.githubLink" target="_blank" rel="noopener noreferrer" class="action-link">
+            <a [href]="project.githubLink" target="_blank" rel="noopener noreferrer" class="action-link" (click)="$event.stopPropagation()">
               <app-icon name="github"></app-icon> Source
             </a>
+            <span class="case-study-hint">
+              Case Study <app-icon name="arrow-right"></app-icon>
+            </span>
           </div>
         </div>
-      </div>
+      </article>
     </div>
   </div>
 
-  <!-- Project Modal -->
+  <!-- Case Study Modal -->
   <div class="modal-backdrop" *ngIf="activeModalProject" (click)="closeModal()" role="presentation">
     <div class="modal-panel glass-panel"
          role="dialog"
          aria-modal="true"
          [attr.aria-label]="activeModalProject.title + ' project details'"
          (click)="$event.stopPropagation()">
-      <button class="modal-close" (click)="closeModal()" aria-label="Close project details"><app-icon name="close"></app-icon></button>
+      <button type="button" class="modal-close" (click)="closeModal()" aria-label="Close project details">
+        <app-icon name="close"></app-icon>
+      </button>
 
-      <div class="modal-img">
+      <div class="modal-media">
         <div class="modal-gallery" *ngIf="activeModalProject.gallery?.length; else singleModalImage">
-        <div class="modal-gallery-item" *ngFor="let item of activeModalProject.gallery">
-          <img [src]="item.image" [alt]="activeModalProject.title + ' - ' + item.label" width="640" height="440">
-          <span>{{ item.label }}</span>
-        </div>
+          <div class="modal-gallery-item" *ngFor="let item of activeModalProject.gallery">
+            <img [src]="item.image" [alt]="activeModalProject.title + ' - ' + item.label" width="640" height="400">
+            <span>{{ item.label }}</span>
+          </div>
         </div>
         <ng-template #singleModalImage>
-        <img [src]="activeModalProject.image" [alt]="activeModalProject.title" width="640" height="440">
+          <img [src]="activeModalProject.image" [alt]="activeModalProject.title" width="640" height="400">
         </ng-template>
       </div>
 
       <div class="modal-body">
-        <span class="modal-badge">{{ activeModalProject.categoryLabel }}</span>
-        <h2>{{ activeModalProject.title }}</h2>
+        <span class="project-kicker">{{ activeModalProject.categoryLabel }}</span>
+        <h2 class="modal-title">{{ activeModalProject.title }}</h2>
         <p class="modal-desc">{{ activeModalProject.longDescription }}</p>
 
-        <h4>Key Features</h4>
-        <ul class="feature-list">
-          <li *ngFor="let feat of activeModalProject.features">
-            <app-icon name="check"></app-icon> {{ feat }}
-          </li>
-        </ul>
-
-        <div class="project-tags mb-4">
+        <div class="project-tags modal-tags">
           <span *ngFor="let tag of activeModalProject.tags">{{ tag }}</span>
         </div>
 
+        <h3 class="modal-subhead">Key Features</h3>
+        <ul class="feature-list">
+          <li *ngFor="let feat of activeModalProject.features">
+            <app-icon name="check"></app-icon>
+            <span>{{ feat }}</span>
+          </li>
+        </ul>
+
         <div class="project-detail-grid" *ngIf="activeModalProject.id === 'carco'">
-          <article class="project-detail-item">
-            <span class="detail-number">01</span>
+          <article class="detail-item">
+            <span class="detail-num">01</span>
             <h4>Frontend</h4>
             <p>Responsive car marketplace interface with an RTL layout and modern vehicle browsing experience.</p>
           </article>
-          <article class="project-detail-item dashboard-detail">
-            <span class="detail-number">02</span>
+          <article class="detail-item">
+            <span class="detail-num">02</span>
             <h4>Dashboard</h4>
             <p>Admin control panel for marketplace data.</p>
-            <div class="mini-credentials">
-              <span>{{ activeModalProject.dashboardCredentials?.email }}</span>
-              <span>{{ activeModalProject.dashboardCredentials?.password }}</span>
-            </div>
           </article>
-          <article class="project-detail-item">
-            <span class="detail-number">03</span>
+          <article class="detail-item">
+            <span class="detail-num">03</span>
             <h4>Backend</h4>
             <p>Server-side API and full application business logic.</p>
           </article>
         </div>
 
         <div class="project-detail-grid" *ngIf="activeModalProject.id === 'coza-store'">
-          <article class="project-detail-item">
-            <span class="detail-number">01</span>
+          <article class="detail-item">
+            <span class="detail-num">01</span>
             <h4>Storefront</h4>
             <p>Modern responsive shopping interface with a refined fashion and lifestyle presentation.</p>
           </article>
-          <article class="project-detail-item dashboard-detail">
-            <span class="detail-number">02</span>
+          <article class="detail-item">
+            <span class="detail-num">02</span>
             <h4>Dashboard</h4>
             <p>Commerce control center for products, inventory, orders, users, reports, and settings.</p>
-            <div class="mini-credentials">
-              <span>{{ activeModalProject.dashboardCredentials?.email }}</span>
-              <span>{{ activeModalProject.dashboardCredentials?.password }}</span>
-            </div>
           </article>
-          <article class="project-detail-item">
-            <span class="detail-number">03</span>
+          <article class="detail-item">
+            <span class="detail-num">03</span>
             <h4>Backend</h4>
             <p>Server-side API for the storefront, administration tools, and business data.</p>
           </article>
         </div>
 
         <div class="project-detail-grid" *ngIf="activeModalProject.id === 'zain-online'">
-          <article class="project-detail-item">
-            <span class="detail-number">01</span>
+          <article class="detail-item">
+            <span class="detail-num">01</span>
             <h4>Storefront</h4>
             <p>Arabic RTL beauty and cosmetics shopping experience for products, offers, and categories.</p>
           </article>
-          <article class="project-detail-item dashboard-detail">
-            <span class="detail-number">02</span>
+          <article class="detail-item">
+            <span class="detail-num">02</span>
             <h4>Dashboard</h4>
             <p>Administration center for sales, orders, products, customers, reports, and store operations.</p>
-            <div class="mini-credentials">
-              <span>{{ activeModalProject.dashboardCredentials?.email }}</span>
-              <span>{{ activeModalProject.dashboardCredentials?.password }}</span>
-            </div>
           </article>
-          <article class="project-detail-item">
-            <span class="detail-number">03</span>
+          <article class="detail-item">
+            <span class="detail-num">03</span>
             <h4>Backend</h4>
             <p>Server-side API supporting the storefront catalog and administration platform.</p>
           </article>
         </div>
 
         <div class="credentials-box" *ngIf="activeModalProject.dashboardCredentials">
-          <h4>Dashboard Login</h4>
-          <div class="credential-row">
-            <span>Email</span>
-            <strong>{{ activeModalProject.dashboardCredentials.email }}</strong>
+          <span class="cred-heading">Demo Dashboard Login</span>
+          <div class="cred-row">
+            <span>Email / Phone</span>
+            <code>{{ activeModalProject.dashboardCredentials.email }}</code>
           </div>
-          <div class="credential-row">
+          <div class="cred-row">
             <span>Password</span>
-            <strong>{{ activeModalProject.dashboardCredentials.password }}</strong>
+            <code>{{ activeModalProject.dashboardCredentials.password }}</code>
           </div>
         </div>
 

@@ -1,65 +1,75 @@
-<nav class="navbar" [class.scrolled-nav]="isScrolled">
-  <div class="nav-content">
-    <div class="logo-container">
-      <h2 class="logo">MOSTAFA<span>.DEV</span></h2>
+<header class="navbar-shell" [class.scrolled]="isScrolled">
+  <nav class="navbar container" aria-label="Primary navigation">
+    <a href="#home" class="logo" aria-label="Mostafa Elshike home">
+      MOSTAFA<span class="logo-dot">.</span><span class="logo-suffix">DEV</span>
+    </a>
+
+    <div class="nav-links desktop-only">
+      <a *ngFor="let link of navLinks"
+         [href]="'#' + link.id"
+         [class.active]="activeSection === link.id"
+         [attr.aria-current]="activeSection === link.id ? 'true' : null">
+        {{ link.label }}
+      </a>
     </div>
 
-    <!-- Desktop Navigation Links -->
-    <div class="links desktop-only">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#works">Projects</a>
-      <a href="#connect">Contact</a>
-    </div>
-
-    <!-- Actions & Mobile Menu Button -->
-    <div class="icon">
+    <div class="nav-actions">
       <div class="social-icons desktop-only">
-        <a href="https://github.com/mostafaelshike" target="_blank" rel="noopener noreferrer" title="GitHub">
+        <a href="https://github.com/mostafaelshike" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
           <app-icon name="github"></app-icon>
         </a>
-        <a href="https://www.linkedin.com/in/mostafa-elshikh-b692983aa" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+        <a href="https://www.linkedin.com/in/mostafa-elshikh-b692983aa" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
           <app-icon name="linkedin"></app-icon>
         </a>
-        <a href="https://wa.me/qr/OE6TY5F5CZY2C1" target="_blank" rel="noopener noreferrer" title="WhatsApp">
+        <a href="https://wa.me/qr/OE6TY5F5CZY2C1" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
           <app-icon name="whatsapp"></app-icon>
         </a>
       </div>
 
-      <button class="mobile-menu-btn" (click)="toggleMenu()" [attr.aria-expanded]="isMenuOpen" aria-label="Toggle navigation menu">
+      <a href="#connect" class="nav-cta desktop-only">Let's talk</a>
+
+      <button type="button"
+              class="mobile-menu-btn"
+              (click)="toggleMenu()"
+              [attr.aria-expanded]="isMenuOpen"
+              aria-label="Toggle navigation menu">
         <app-icon name="menu"></app-icon>
       </button>
     </div>
-  </div>
-</nav>
+  </nav>
+</header>
 
-<!-- Mobile Sidebar -->
-<div class="sidebar" [class.open]="isMenuOpen" [attr.aria-hidden]="!isMenuOpen">
+<aside class="sidebar" [class.open]="isMenuOpen" [attr.aria-hidden]="!isMenuOpen" aria-label="Mobile navigation">
   <div class="sidebar-header">
-    <h2 class="logo">MOSTAFA<span>.DEV</span></h2>
-    <button class="close-btn" (click)="closeMenu()" aria-label="Close navigation menu">
+    <span class="logo">MOSTAFA<span class="logo-dot">.</span><span class="logo-suffix">DEV</span></span>
+    <button type="button" class="close-btn" (click)="closeMenu()" aria-label="Close navigation menu">
       <app-icon name="close"></app-icon>
     </button>
   </div>
 
-  <div class="sidebar-content">
-    <div class="sidebar-links">
-      <a href="#home" (click)="closeMenu()"><app-icon name="home"></app-icon> Home</a>
-      <a href="#about" (click)="closeMenu()"><app-icon name="person"></app-icon> About</a>
-      <a href="#skills" (click)="closeMenu()"><app-icon name="cpu"></app-icon> Skills</a>
-      <a href="#works" (click)="closeMenu()"><app-icon name="grid"></app-icon> Projects</a>
-      <a href="#connect" (click)="closeMenu()"><app-icon name="send"></app-icon> Contact</a>
-    </div>
+  <div class="sidebar-links">
+    <a *ngFor="let link of navLinks"
+       [href]="'#' + link.id"
+       [class.active]="activeSection === link.id"
+       (click)="closeMenu()">
+      <app-icon [name]="link.icon"></app-icon>
+      <span>{{ link.label }}</span>
+    </a>
+  </div>
 
-    <div class="sidebar-divider"></div>
-
+  <div class="sidebar-footer">
     <div class="sidebar-social">
-      <a href="https://github.com/mostafaelshike" target="_blank" rel="noopener noreferrer"><app-icon name="github"></app-icon></a>
-      <a href="https://www.linkedin.com/in/mostafa-elshikh-b692983aa" target="_blank" rel="noopener noreferrer"><app-icon name="linkedin"></app-icon></a>
-      <a href="https://wa.me/qr/OE6TY5F5CZY2C1" target="_blank" rel="noopener noreferrer"><app-icon name="whatsapp"></app-icon></a>
+      <a href="https://github.com/mostafaelshike" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <app-icon name="github"></app-icon>
+      </a>
+      <a href="https://www.linkedin.com/in/mostafa-elshikh-b692983aa" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <app-icon name="linkedin"></app-icon>
+      </a>
+      <a href="https://wa.me/qr/OE6TY5F5CZY2C1" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+        <app-icon name="whatsapp"></app-icon>
+      </a>
     </div>
   </div>
-</div>
+</aside>
 
-<div class="overlay" *ngIf="isMenuOpen" (click)="closeMenu()"></div>
+<div class="overlay" *ngIf="isMenuOpen" (click)="closeMenu()" aria-hidden="true"></div>

@@ -1,114 +1,94 @@
-<section class="hero">
-  <div class="hero-bg">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="grid-overlay"></div>
-  </div>
+<section class="hero" aria-label="Introduction">
+  <div class="hero-ambient" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
 
   <div class="container hero-container">
-    <div class="row align-items-center g-5">
-
-      <!-- Text Content -->
-      <div class="col-lg-7">
-        <div class="hero-badge">
-          <span class="status-dot"></span>
-          Available for hire
+    <div class="hero-layout">
+      <div class="hero-copy">
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Available for full-time &amp; freelance</span>
         </div>
 
         <h1 class="hero-title">
-          Hi, I'm <span class="name-highlight">Mostafa</span>
-          <span class="name-accent">Elshike.</span>
+          Building modern<br>
+          <span class="serif-accent">full-stack</span> web<br>
+          experiences.
         </h1>
 
-        <div class="typing-wrapper" aria-live="polite">
-          <span class="typing-prefix">I build</span>
-          <span class="typing-text">{{ displayedTitle }}</span>
-          <span class="typing-cursor">|</span>
+        <div class="role-line" aria-live="polite">
+          <span class="role-prefix">Mostafa Elshike —</span>
+          <span class="role-typed">{{ displayedTitle }}</span>
+          <span class="role-cursor" aria-hidden="true"></span>
         </div>
 
         <p class="hero-desc">
-          I craft scalable web applications, robust RESTful APIs, and pixel-perfect
-          interfaces that turn complex ideas into seamless digital experiences.
+          I craft scalable web applications, robust RESTful APIs, and polished
+          interfaces with Angular, Node.js, Express, and MongoDB—turning complex
+          ideas into reliable digital products.
         </p>
 
         <div class="hero-actions">
           <a href="#works" class="btn-primary-glow">
-            <app-icon name="grid"></app-icon> View Projects
+            <span>View Selected Work</span>
+            <app-icon name="arrow-right"></app-icon>
           </a>
           <a href="#connect" class="btn-outline-glow">
-            <app-icon name="send"></app-icon> Contact Me
+            <span>Get in Touch</span>
           </a>
         </div>
 
-        <div class="hero-stats">
-          <div class="stat-item">
-            <span class="stat-num">3+</span>
-            <span class="stat-label">Live Projects</span>
+        <div class="hero-meta">
+          <div class="hero-socials" aria-label="Social links">
+            <a href="https://github.com/mostafaelshike" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <app-icon name="github"></app-icon>
+            </a>
+            <a href="https://www.linkedin.com/in/mostafa-elshikh-b692983aa" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <app-icon name="linkedin"></app-icon>
+            </a>
+            <a href="https://wa.me/qr/OE6TY5F5CZY2C1" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+              <app-icon name="whatsapp"></app-icon>
+            </a>
           </div>
-          <div class="stat-divider"></div>
-          <div class="stat-item">
-            <span class="stat-num">12+</span>
-            <span class="stat-label">Technologies</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat-item">
-            <span class="stat-num">MEAN</span>
-            <span class="stat-label">Stack Expert</span>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>3+</strong>
+              <span>Live Projects</span>
+            </div>
+            <span class="stat-sep" aria-hidden="true"></span>
+            <div class="stat">
+              <strong>12+</strong>
+              <span>Technologies</span>
+            </div>
+            <span class="stat-sep" aria-hidden="true"></span>
+            <div class="stat">
+              <strong>MEAN</strong>
+              <span>Core Stack</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Profile Image -->
-      <div class="col-lg-5 d-flex justify-content-center">
-        <div class="profile-frame">
-          <div class="ring ring-1"></div>
-          <div class="ring ring-2"></div>
-          <div class="profile-img-wrap">
-            <img src="assets/portrait.webp" alt="Mostafa Elshike - Full Stack Developer" width="600" height="600" fetchpriority="high" decoding="async">
+      <div class="hero-visual">
+        <figure class="portrait-card">
+          <div class="portrait-frame">
+            <img src="assets/portrait.webp"
+                 alt="Mostafa Elshike — Full Stack MEAN Developer"
+                 width="520"
+                 height="600"
+                 fetchpriority="high"
+                 decoding="async">
           </div>
-          <div class="floating-badge badge-top">
-            <app-icon name="code"></app-icon> Angular 19
-          </div>
-          <div class="floating-badge badge-bottom">
-            <app-icon name="server"></app-icon> Node.js
-          </div>
-        </div>
+          <figcaption class="portrait-caption">
+            <div>
+              <strong>Mostafa Elshike</strong>
+              <span>Cairo, Egypt</span>
+            </div>
+            <span class="stack-tag">Angular 19 &middot; Node.js</span>
+          </figcaption>
+        </figure>
       </div>
     </div>
-
-    <!-- Interactive Terminal -->
-    <!-- <div class="terminal-wrap">
-      <div class="terminal glass-panel">
-        <div class="terminal-header">
-          <div class="terminal-dots">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-          </div>
-          <span class="terminal-title">mostafa&#64;dev ~ terminal</span>
-        </div>
-        <div class="terminal-body">
-          <div class="terminal-log" *ngFor="let log of terminalLogs">
-            <span [class]="'log-' + log.type">{{ log.type === 'command' ? '$ ' : log.type === 'response' ? '→ ' : '' }}{{ log.text }}</span>
-          </div>
-          <div class="terminal-input-row">
-            <span class="prompt">$</span>
-            <input
-              type="text"
-              [(ngModel)]="terminalInput"
-              (keydown.enter)="runCommand()"
-              placeholder="Type 'help' for commands..."
-              class="terminal-input"
-              autocomplete="off"
-            />
-          </div>
-        </div>
-        <div class="terminal-quick">
-          <button *ngFor="let cmd of ['help', 'skills', 'projects', 'contact', 'hire']"
-                  (click)="runCommand(cmd)" class="quick-cmd">{{ cmd }}</button>
-        </div>
-      </div>
-    </div> -->
   </div>
 </section>

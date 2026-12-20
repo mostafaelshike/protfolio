@@ -1,86 +1,74 @@
-<div class="about-page">
-  <section class="about-section">
-    <div class="container text-center">
+<section class="about-section" aria-label="About me">
+  <div class="container">
+    <div class="text-center section-head">
       <div class="section-badge"><app-icon name="person"></app-icon> About Me</div>
       <h2 class="section-title-main">Crafting Digital <span>Excellence</span></h2>
-      <p class="section-subtitle">Passionate developer transforming complex ideas into elegant, high-performance solutions.</p>
+      <p class="section-subtitle">
+        Passionate developer transforming complex ideas into elegant, high-performance web applications.
+      </p>
       <div class="accent-line"></div>
     </div>
 
-    <div class="container intro-card glass-panel mt-5">
-      <div class="row align-items-center g-4">
-        <div class="col-12 col-lg-3 d-flex justify-content-center">
-          <div class="about-photo-wrap">
-            <img src="assets/portrait.webp" alt="Mostafa Elshike" width="160" height="160" loading="lazy" decoding="async">
-            <div class="photo-ring"></div>
+    <div class="about-grid">
+      <div class="about-narrative glass-panel">
+        <div class="narrative-top">
+          <div class="about-avatar">
+            <img src="assets/portrait.webp" alt="Mostafa Elshike" width="96" height="96" loading="lazy" decoding="async">
+          </div>
+          <div>
+            <h3>Mostafa Elshike</h3>
+            <p class="narrative-role">Full Stack MEAN Developer</p>
           </div>
         </div>
-        <div class="col-12 col-lg-9">
-          <h3>Hello, I'm <span class="highlight">Mostafa Elshike</span></h3>
-          <p class="intro-para">
-            I'm a <span class="highlight">MEAN Stack Developer</span> specialized in building high-performance applications.
-            From designing scalable NoSQL schemas in <span class="tech">MongoDB</span> to crafting reactive UIs with
-            <span class="tech">Angular</span>, I transform complex ideas into seamless digital experiences.
-          </p>
-          <div class="stack-pills">
-            <span>MongoDB</span>
-            <span>Express.js</span>
-            <span>Angular</span>
-            <span>Node.js</span>
+
+        <p class="narrative-body">
+          I'm a <strong>MEAN Stack Developer</strong> specialized in building high-performance applications.
+          From designing scalable NoSQL schemas in <span>MongoDB</span> to crafting reactive UIs with
+          <span>Angular</span>, I transform complex ideas into seamless digital experiences.
+        </p>
+
+        <div class="stack-pills">
+          <span>MongoDB</span>
+          <span>Express.js</span>
+          <span>Angular</span>
+          <span>Node.js</span>
+        </div>
+
+        <div class="personal-grid">
+          <div class="personal-item" *ngFor="let info of personalInfo">
+            <span class="personal-label">
+              <app-icon [name]="info.icon"></app-icon>
+              {{ info.label }}
+            </span>
+            <span class="personal-value" [innerHTML]="info.value"></span>
           </div>
+        </div>
+      </div>
+
+      <div class="about-timeline">
+        <h3 class="subsection-heading">Experience &amp; Journey</h3>
+        <div class="timeline-list">
+          <article class="timeline-entry" *ngFor="let item of timeline; let i = index">
+            <div class="timeline-marker" aria-hidden="true">
+              <span class="marker-dot"></span>
+              <span class="marker-line" *ngIf="i < timeline.length - 1"></span>
+            </div>
+            <div class="timeline-card glass-panel">
+              <span class="timeline-year">{{ item.year }}</span>
+              <h4>{{ item.title }}</h4>
+              <p>{{ item.description }}</p>
+            </div>
+          </article>
         </div>
       </div>
     </div>
 
-    <div class="container mt-5">
-      <div class="row g-4">
-        <div class="col-6 col-lg-3" *ngFor="let info of personalInfo">
-          <div class="info-card glass-panel">
-            <div class="icon-wrap"><app-icon [name]="info.icon"></app-icon></div>
-            <p class="info-label">{{ info.label }}</p>
-            <h6 [innerHTML]="info.value"></h6>
-          </div>
-        </div>
+    <div class="expertise-strip">
+      <div class="expertise-card glass-panel" *ngFor="let stack of stackCards" [class.featured]="stack.featured">
+        <div class="expertise-icon"><app-icon [name]="stack.icon"></app-icon></div>
+        <h3>{{ stack.title }}</h3>
+        <p>{{ stack.description }}</p>
       </div>
     </div>
-  </section>
-
-  <!-- <section class="timeline-section">
-    <div class="container text-center">
-      <div class="section-badge"><app-icon name="timeline"></app-icon> Journey</div>
-      <h2 class="section-title-main">My <span>Timeline</span></h2>
-      <div class="accent-line"></div>
-    </div>
-
-    <div class="container timeline mt-5">
-      <div class="timeline-item" *ngFor="let item of timeline">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content glass-panel">
-          <span class="timeline-year">{{ item.year }}</span>
-          <h4>{{ item.title }}</h4>
-          <p>{{ item.description }}</p>
-        </div>
-      </div>
-    </div>
-  </section> -->
-
-  <section class="stack-section">
-    <div class="container text-center">
-      <div class="section-badge"><app-icon name="layers"></app-icon> Expertise</div>
-      <h2 class="section-title-main">Stack <span>Mastery</span></h2>
-      <div class="accent-line"></div>
-    </div>
-
-    <div class="container mt-5">
-      <div class="row g-4">
-        <div class="col-md-4" *ngFor="let stack of stackCards">
-          <div class="skill-card glass-panel" [class.featured]="stack.featured">
-            <app-icon [name]="stack.icon"></app-icon>
-            <h3>{{ stack.title }}</h3>
-            <p>{{ stack.description }}</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
+  </div>
+</section>
