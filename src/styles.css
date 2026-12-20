@@ -58,6 +58,13 @@ body {
   max-width: 100%;
 }
 
+body.modal-open app-nvabar,
+body.modal-open .scroll-progress-bar,
+body.modal-open #particles-canvas {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 img, svg, video, canvas {
   display: block;
   max-width: 100%;

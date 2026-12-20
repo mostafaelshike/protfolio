@@ -57,8 +57,12 @@
   </div>
 
   <!-- Project Modal -->
-  <div class="modal-backdrop" *ngIf="activeModalProject" (click)="closeModal()">
-    <div class="modal-panel glass-panel" (click)="$event.stopPropagation()">
+  <div class="modal-backdrop" *ngIf="activeModalProject" (click)="closeModal()" role="presentation">
+    <div class="modal-panel glass-panel"
+         role="dialog"
+         aria-modal="true"
+         [attr.aria-label]="activeModalProject.title + ' project details'"
+         (click)="$event.stopPropagation()">
       <button class="modal-close" (click)="closeModal()" aria-label="Close project details"><app-icon name="close"></app-icon></button>
 
       <div class="modal-img">

@@ -203,14 +203,20 @@
 /* Modal */
 .modal-backdrop {
   position: fixed;
+  top: 0;
+  left: 0;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(8px);
-  z-index: 2147483647;
+  width: 100vw;
+  height: 100dvh;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 2147483647 !important;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
+  animation: modalBackdropIn 0.22s ease-out;
 }
 
 .modal-panel {
@@ -219,7 +225,21 @@
   max-height: 90vh;
   overflow-y: auto;
   position: relative;
-  z-index: 2147483647;
+  z-index: 2147483647 !important;
+  isolation: isolate;
+  border: 1px solid var(--border-accent);
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.75), 0 0 40px rgba(122, 158, 58, 0.12);
+  animation: modalPanelIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes modalBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalPanelIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .modal-close {

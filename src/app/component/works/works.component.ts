@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnDestroy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SvgIconComponent } from '../../shared/svg-icon.component';
 
@@ -141,15 +141,25 @@ export class WorksComponent implements OnDestroy {
 
   openModal(project: Project) {
     this.activeModalProject = project;
+    document.body.classList.add('modal-open');
     document.body.style.overflow = 'hidden';
   }
 
   closeModal() {
     this.activeModalProject = null;
+    document.body.classList.remove('modal-open');
     document.body.style.overflow = '';
   }
 
+  @HostListener('document:keydown.escape')
+  onEscapePressed(): void {
+    if (this.activeModalProject) {
+      this.closeModal();
+    }
+  }
+
   ngOnDestroy(): void {
+    document.body.classList.remove('modal-open');
     document.body.style.overflow = '';
   }
 }
