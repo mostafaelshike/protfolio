@@ -18,8 +18,8 @@ export class NvabarComponent implements OnInit, AfterViewInit, OnDestroy {
   navLinks = [
     { id: 'home', label: 'Home', icon: 'home' },
     { id: 'about', label: 'About', icon: 'person' },
-    { id: 'skills', label: 'Skills', icon: 'cpu' },
     { id: 'works', label: 'Projects', icon: 'grid' },
+    { id: 'skills', label: 'Skills', icon: 'cpu' },
     { id: 'connect', label: 'Contact', icon: 'send' }
   ];
 
