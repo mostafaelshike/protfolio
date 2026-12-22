@@ -50,8 +50,11 @@
             <a [href]="project.liveLink" target="_blank" rel="noopener noreferrer" class="action-link primary" (click)="$event.stopPropagation()">
               <app-icon name="globe"></app-icon> Live Demo
             </a>
-            <a [href]="project.githubLink" target="_blank" rel="noopener noreferrer" class="action-link" (click)="$event.stopPropagation()">
+            <a *ngIf="project.githubLink" [href]="project.githubLink" target="_blank" rel="noopener noreferrer" class="action-link" (click)="$event.stopPropagation()">
               <app-icon name="github"></app-icon> Source
+            </a>
+            <a *ngIf="!project.githubLink && project.backendLink" [href]="project.backendLink" target="_blank" rel="noopener noreferrer" class="action-link" (click)="$event.stopPropagation()">
+              <app-icon name="github"></app-icon> Backend
             </a>
             <span class="case-study-hint">
               Case Study <app-icon name="arrow-right"></app-icon>
@@ -156,6 +159,24 @@
           </article>
         </div>
 
+        <div class="project-detail-grid" *ngIf="activeModalProject.id === 'medical-marketplace'">
+          <article class="detail-item">
+            <span class="detail-num">01</span>
+            <h4>Storefront</h4>
+            <p>Arabic RTL marketplace for browsing and shopping for medical equipment and supplies.</p>
+          </article>
+          <article class="detail-item">
+            <span class="detail-num">02</span>
+            <h4>Dashboard</h4>
+            <p>Admin tools for products, inventory, categories, orders, customers, and sales analytics.</p>
+          </article>
+          <article class="detail-item">
+            <span class="detail-num">03</span>
+            <h4>Backend</h4>
+            <p>API and server-side services powering the marketplace and dashboard.</p>
+          </article>
+        </div>
+
         <div class="credentials-box" *ngIf="activeModalProject.dashboardCredentials">
           <span class="cred-heading">Demo Dashboard Login</span>
           <div class="cred-row">
@@ -175,7 +196,7 @@
           <a *ngIf="activeModalProject.dashboardLink" [href]="activeModalProject.dashboardLink" target="_blank" rel="noopener noreferrer" class="btn-outline-glow">
             <app-icon name="grid"></app-icon> Open Dashboard
           </a>
-          <a [href]="activeModalProject.githubLink" target="_blank" rel="noopener noreferrer" class="btn-outline-glow">
+          <a *ngIf="activeModalProject.githubLink" [href]="activeModalProject.githubLink" target="_blank" rel="noopener noreferrer" class="btn-outline-glow">
             <app-icon name="github"></app-icon> Frontend Code
           </a>
           <a *ngIf="activeModalProject.backendLink" [href]="activeModalProject.backendLink" target="_blank" rel="noopener noreferrer" class="btn-outline-glow">

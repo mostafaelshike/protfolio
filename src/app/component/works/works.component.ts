@@ -14,7 +14,7 @@ export interface Project {
   tags: string[];
   features: string[];
   liveLink: string;
-  githubLink: string;
+  githubLink?: string;
   backendLink?: string;
   dashboardLink?: string;
   dashboardGithubLink?: string;
@@ -35,6 +35,31 @@ export class WorksComponent implements OnDestroy {
   activeModalProject: Project | null = null;
 
   projects: Project[] = [
+    {
+      id: 'medical-marketplace',
+      title: 'SOUQ TEBI',
+      category: 'ecommerce',
+      categoryLabel: 'Arabic Medical Marketplace & Admin Dashboard',
+      description: 'An Arabic medical-supplies marketplace with a customer storefront, admin dashboard, and backend API.',
+      longDescription: 'SOUQ TEBI is an Arabic RTL marketplace for medical equipment and supplies. It brings the customer storefront and an administration dashboard together, with a backend API powering the platform.',
+      image: 'assets/project-medical-marketplace-storefront.png',
+      gallery: [
+        { label: 'Storefront', image: 'assets/project-medical-marketplace-storefront.png' },
+        { label: 'Admin Dashboard', image: 'assets/project-medical-marketplace-dashboard.png' }
+      ],
+      tags: ['Arabic RTL', 'Medical Supplies', 'E-Commerce', 'Dashboard'],
+      features: [
+        'Arabic RTL storefront for medical equipment and supplies',
+        'Product search and online shopping experience',
+        'Admin dashboard for products, inventory, categories, orders, and customers',
+        'Sales analytics and order-status overview',
+        'Connected storefront, admin dashboard, and backend API'
+      ],
+      liveLink: 'https://medical-phi-three.vercel.app/',
+      backendLink: 'https://github.com/mostafaelshike/Medical-marketplace-backend',
+      dashboardLink: 'https://medical-marketplace-dashbord.vercel.app/dashboard/Home',
+      featured: true
+    },
     {
       id: 'zain-online',
       title: 'ZAIN ONLINE',
